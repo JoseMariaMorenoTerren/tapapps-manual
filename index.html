@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual de usuario de Tapapps</title>
+<style>
+:root{--bg:#fff;--panel:#f6f8f1;--txt:#1f2937;--suave:#6b7280;--borde:#e5e7eb;--verde:#6f8f12;--verde-fuerte:#95c021;--cita:#f3f7e4;--codigo:#eef2e2}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1410;--panel:#161d17;--txt:#e5e7eb;--suave:#9ca3af;--borde:#2a352c;--verde:#b6dd4a;--verde-fuerte:#95c021;--cita:#1b2517;--codigo:#202b1f}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.layout{display:grid;grid-template-columns:20rem minmax(0,1fr)}
+nav.toc{position:sticky;top:0;height:100vh;overflow:auto;background:var(--panel);border-right:1px solid var(--borde);padding:1.25rem 1rem 3rem}
+nav.toc .marca{font-weight:700;font-size:1.1rem;color:var(--verde);margin:0 0 1rem;display:block;text-decoration:none}
+nav.toc h2{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);margin:1.25rem 0 .4rem}
+nav.toc a{display:block;color:var(--txt);text-decoration:none;padding:.2rem .5rem;border-radius:.4rem;font-size:.9rem}
+nav.toc a:hover,nav.toc a.activo{background:var(--cita);color:var(--verde)}
+nav.toc .n{display:inline-block;min-width:1.7rem;color:var(--suave)}
+main{padding:2.5rem clamp(1rem,5vw,4rem) 6rem;max-width:62rem;width:100%}
+.portada{border-bottom:3px solid var(--verde-fuerte);padding-bottom:1.5rem;margin-bottom:2rem}
+.portada h1{font-size:2.4rem;margin:0 0 .5rem}
+section.capitulo{padding-top:1.5rem;margin-top:2.5rem;border-top:1px solid var(--borde)}
+section.capitulo>h1{font-size:1.9rem;margin:.2rem 0 1rem}
+h2{font-size:1.3rem;margin:2rem 0 .6rem;color:var(--verde)}h3{font-size:1.08rem;margin:1.5rem 0 .4rem}
+p,li{max-width:70ch}li{margin:.25rem 0}
+a{color:var(--verde)}
+figure{margin:1.2rem 0;text-align:center}
+img{max-width:100%;height:auto;border:1px solid var(--borde);border-radius:.6rem;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+td img{max-width:260px}
+figcaption{color:var(--suave);font-size:.85rem;margin-top:.4rem}
+blockquote{margin:1rem 0;padding:.7rem 1rem;background:var(--cita);border-left:4px solid var(--verde-fuerte);border-radius:0 .5rem .5rem 0}
+code{background:var(--codigo);padding:.1rem .35rem;border-radius:.3rem;font-size:.9em}
+.tabla{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border:1px solid var(--borde);padding:.45rem .7rem;text-align:left;vertical-align:top}th{background:var(--panel)}td.center,th.center{text-align:center}
+hr{border:0;border-top:1px solid var(--borde);margin:2rem 0}
+.boton-menu{display:none}
+@media (max-width:60rem){.layout{grid-template-columns:1fr}nav.toc{position:fixed;inset:0 20% 0 0;z-index:10;transform:translateX(-105%);transition:transform .2s;height:100%}
+nav.toc.abierto{transform:none;box-shadow:0 0 30px rgba(0,0,0,.35)}
+.boton-menu{display:block;position:fixed;right:1rem;bottom:1rem;z-index:11;background:var(--verde-fuerte);color:#111;border:0;border-radius:2rem;padding:.7rem 1.1rem;font-weight:600;box-shadow:0 2px 10px rgba(0,0,0,.3)}}
+@media print{nav.toc,.boton-menu{display:none}.layout{display:block}section.capitulo{break-before:page;border:0}img{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="toc" aria-label="Índice"><a class="marca" href="#inicio">Manual de usuario de Tapapps</a>
+<h2>Parte I — Primeros pasos</h2>
+<a href="#cap-01"><span class="n">01</span>Qué es Tapapps</a>
+<a href="#cap-02"><span class="n">02</span>Crear la cuenta y entrar</a>
+<a href="#cap-03"><span class="n">03</span>Recorrido por la aplicación</a>
+<a href="#cap-04"><span class="n">04</span>Probar con el entorno de demostración</a>
+<h2>Parte II — Poner en marcha el local 🟢</h2>
+<a href="#cap-05"><span class="n">05</span>Crear tu establecimiento</a>
+<a href="#cap-06"><span class="n">06</span>Montar las mesas</a>
+<a href="#cap-07"><span class="n">07</span>Montar la carta</a>
+<a href="#cap-08"><span class="n">08</span>Modificadores de producto</a>
+<a href="#cap-09"><span class="n">09</span>Equipo y permisos</a>
+<a href="#cap-10"><span class="n">10</span>Configurar el establecimiento</a>
+<a href="#cap-11"><span class="n">11</span>Suscripción y facturación</a>
+<h2>Parte III — El día a día en sala 🧑‍🍳</h2>
+<a href="#cap-12"><span class="n">12</span>Pantalla de inicio</a>
+<a href="#cap-13"><span class="n">13</span>Abrir y cerrar una mesa</a>
+<a href="#cap-14"><span class="n">14</span>Tomar una comanda</a>
+<a href="#cap-15"><span class="n">15</span>Confirmar los pedidos de los clientes</a>
+<a href="#cap-16"><span class="n">16</span>Trasladar una comanda a otra mesa</a>
+<a href="#cap-17"><span class="n">17</span>Pantalla de cocina</a>
+<a href="#cap-18"><span class="n">18</span>Reservas</a>
+<a href="#cap-19"><span class="n">19</span>Alertas de la sala</a>
+<h2>Parte IV — Cobrar 🟢🧑‍🍳</h2>
+<a href="#cap-20"><span class="n">20</span>Pedir y mostrar la cuenta</a>
+<a href="#cap-21"><span class="n">21</span>Cobrar</a>
+<a href="#cap-22"><span class="n">22</span>Recibo digital</a>
+<a href="#cap-23"><span class="n">23</span>Cierre de caja e informes</a>
+<h2>Parte V — Pantalla de cliente y ofertas 🟢</h2>
+<a href="#cap-24"><span class="n">24</span>Crear ofertas</a>
+<a href="#cap-25"><span class="n">25</span>La pantalla de cliente</a>
+<h2>Parte VI — Conocer tu negocio 🟢</h2>
+<a href="#cap-26"><span class="n">26</span>Estadísticas</a>
+<a href="#cap-27"><span class="n">27</span>Descarga de datos mensuales</a>
+<a href="#cap-28"><span class="n">28</span>Lo que viene</a>
+<h2>Parte VII — Tapapps Connect: guía para clientes 🔵</h2>
+<a href="#cap-29"><span class="n">29</span>Entrar como cliente</a>
+<a href="#cap-30"><span class="n">30</span>Ver la carta</a>
+<a href="#cap-31"><span class="n">31</span>Pedir desde el móvil</a>
+<a href="#cap-32"><span class="n">32</span>Pedir la cuenta y pagar</a>
+<a href="#cap-33"><span class="n">33</span>Descargar el recibo</a>
+<a href="#cap-34"><span class="n">34</span>App móvil Tapapps Connect</a>
+<h2>Parte VIII — Cuenta, privacidad y ayuda</h2>
+<a href="#cap-35"><span class="n">35</span>Tu perfil y tus preferencias</a>
+<a href="#cap-36"><span class="n">36</span>Idiomas</a>
+<a href="#cap-37"><span class="n">37</span>Privacidad, condiciones y uso aceptable</a>
+<a href="#cap-38"><span class="n">38</span>Solución de problemas</a>
+<h2>Anexos</h2>
+<a href="#cap-A"><span class="n">A</span>Glosario (sesión, comanda, borrador, línea libre, KDS, modificador…)</a>
+<a href="#cap-B"><span class="n">B</span>Roles y permisos de un vistazo (tabla de qué puede hacer cada rol)</a>
+<a href="#cap-C"><span class="n">C</span>Preguntas frecuentes</a>
+</nav>
+<main id="inicio">
+<header class="portada"><h1>Manual de usuario de Tapapps</h1><p>Tapapps es la aplicación para gestionar un bar o restaurante: mesas, carta, comandas, cocina, cobros y estadísticas. Tiene dos caras con la misma base: <strong>Tapapps Waiter</strong> (verde), para quien trabaja en el local, y <strong>Tapapps Connect</strong> (azul), para los clientes.</p></header>
+<section class="capitulo" id="cap-01">
+<h1 id="cap-01">Capítulo 1 · Qué es Tapapps</h1>
+<h2 id="cap-01-para-qué-sirve">Para qué sirve</h2>
+<p>Tapapps es una aplicación web para llevar un bar o un restaurante desde un solo sitio: las <strong>mesas</strong>, la <strong>carta</strong>, las <strong>comandas</strong>, la <strong>cocina</strong>, los <strong>cobros</strong> y las <strong>estadísticas</strong>. Y, además, permite que sus <strong>clientes</strong> consulten la carta y pidan desde su propio móvil.</p>
+<p>Funciona en el navegador, sin instalar nada, en móvil, tableta u ordenador. Los datos se actualizan en tiempo real: lo que un camarero apunta en una mesa aparece en la cocina al instante.</p>
+<figure><img src="01_Que_es_Tapapps/imagenes/01-portada.png" alt="Página de bienvenida de Tapapps"><figcaption>Página de bienvenida de Tapapps</figcaption></figure>
+<h2 id="cap-01-dos-caras-de-la-misma-aplicación">Dos caras de la misma aplicación</h2>
+<p>Tapapps tiene dos «marcas», cada una pensada para un público distinto. Se distinguen a simple vista por el <strong>color</strong> y por el <strong>logotipo</strong>:</p>
+<div class="tabla"><table><thead><tr><th></th><th><strong>Tapapps Waiter</strong></th><th><strong>Tapapps Connect</strong></th></tr></thead><tbody><tr><td><strong>Para quién</strong></td><td>Propietarios, encargados, camareros y cocineros</td><td>Clientes del local</td></tr><tr><td><strong>Color</strong></td><td>Verde</td><td>Azul</td></tr><tr><td><strong>Para qué</strong></td><td>Gestionar el local y atender la sala</td><td>Ver la carta, pedir y pagar desde el móvil</td></tr></tbody></table></div>
+<div class="tabla"><table><thead><tr><th>Waiter (personal)</th><th>Connect (clientes)</th></tr></thead><tbody><tr><td><img src="01_Que_es_Tapapps/imagenes/02-waiter.png" alt="Acceso a Tapapps Waiter"></td><td><img src="01_Que_es_Tapapps/imagenes/03-connect.png" alt="Acceso a Tapapps Connect"></td></tr></tbody></table></div>
+<p>No hay que elegir una u otra: es <strong>la misma aplicación</strong>. Según la persona que entra, Tapapps le muestra unas opciones u otras. Un cliente, por ejemplo, no ve las mesas ni la cocina, y un camarero no ve la facturación del local.</p>
+<h2 id="cap-01-quién-hace-qué-los-perfiles">Quién hace qué: los perfiles</h2>
+<div class="tabla"><table><thead><tr><th>Perfil</th><th>Qué puede hacer, a grandes rasgos</th></tr></thead><tbody><tr><td><strong>Propietario</strong></td><td>Todo: crear el establecimiento, montar la carta y las mesas, invitar al equipo, ver estadísticas, gestionar la suscripción</td></tr><tr><td><strong>Encargado</strong></td><td>Gestiona el local junto al propietario: carta, ofertas, mesas y equipo</td></tr><tr><td><strong>Camarero</strong></td><td>Abrir mesas, tomar comandas, confirmar los pedidos de los clientes, cobrar</td></tr><tr><td><strong>Cocina</strong></td><td>Ver la cola de pedidos y marcar su estado; indicar qué productos están agotados</td></tr><tr><td><strong>Cliente</strong></td><td>Ver la carta, pedir desde su mesa, pedir la cuenta y descargar su recibo</td></tr></tbody></table></div>
+<blockquote>En el <strong>Anexo <a href="#cap-B">B</a></strong> hay una tabla completa de qué puede hacer cada perfil.</blockquote>
+<h2 id="cap-01-las-secciones-principales">Las secciones principales</h2>
+<p>Quien trabaja en el local encuentra cinco secciones en la barra de navegación, y una sexta, <strong>Cuenta</strong>, en el menú de usuario (el icono de la persona, arriba a la derecha):</p>
+<div class="tabla"><table><thead><tr><th>Sección</th><th>Qué hay dentro</th><th>Se explica en</th></tr></thead><tbody><tr><td><strong>Inicio</strong></td><td>Resumen del día y avisos</td><td>Capítulo <a href="#cap-12">12</a></td></tr><tr><td><strong>Mesas</strong></td><td>Plano del local y mesas abiertas</td><td>Capítulos 6 y <a href="#cap-13">13</a></td></tr><tr><td><strong>Carta</strong></td><td>Categorías, productos y ofertas</td><td>Capítulos 7, 8 y <a href="#cap-24">24</a></td></tr><tr><td><strong>Comandas</strong></td><td>Pedidos de cada mesa y cobro</td><td>Capítulos <a href="#cap-14">14</a>, <a href="#cap-20">20</a> y <a href="#cap-21">21</a></td></tr><tr><td><strong>Cocina</strong></td><td>Cola de preparación</td><td>Capítulo <a href="#cap-17">17</a></td></tr><tr><td><strong>Cuenta</strong></td><td>Perfil, establecimientos, equipo, configuración y suscripción</td><td>Capítulos 5, 9, <a href="#cap-10">10</a> y <a href="#cap-11">11</a></td></tr></tbody></table></div>
+<h2 id="cap-01-qué-necesita-para-empezar">Qué necesita para empezar</h2>
+<ul><li><strong>Un dispositivo con navegador</strong> y conexión a internet (móvil, tableta u ordenador).</li><li><strong>Un correo electrónico</strong> para crear la cuenta de propietario. Los camareros y cocineros no necesitan crear una cuenta por su cuenta: los invita el propietario con un código QR.</li><li><strong>Los datos de su local</strong>: nombre, dirección y, si quiere dejarlo listo el primer día, la carta con precios.</li></ul>
+<p>Si prefiere curiosear antes de configurar nada, puede crear un <strong>establecimiento de demostración</strong> con datos de ejemplo (Capítulo 4).</p>
+<h2 id="cap-01-idiomas">Idiomas</h2>
+<p>Tapapps está disponible en <strong>español, inglés, francés, alemán e italiano</strong>. El idioma se cambia en cualquier momento desde los códigos <code>ES | EN | FR | DE | IT</code> que aparecen en la parte superior de las pantallas de acceso o desde el menú de usuario (Capítulo <a href="#cap-36">36</a>).</p>
+<h2 id="cap-01-consejos">Consejos</h2>
+<ul><li>Empiece por el <strong>Capítulo 2</strong> para crear su cuenta; con la <strong>Parte II</strong> deja el local listo en una tarde.</li><li>Si es <strong>camarero o cocinero</strong>, pida a su propietario o encargado el código QR de invitación y vaya directamente a la <strong>Parte III</strong>.</li><li>Si es <strong>cliente</strong>, la <strong>Parte VII</strong> le explica todo lo que necesita.</li></ul>
+<h2 id="cap-01-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No sé si debo entrar como personal o como cliente</td><td>Si trabaja en el local, entre desde el acceso verde con su cuenta. Si es cliente, escanee el QR de su mesa: se abrirá el acceso azul</td></tr><tr><td>Veo menos opciones que un compañero</td><td>Es normal: cada perfil ve solo lo que necesita. Consulte con el propietario si necesita más permisos</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-02">
+<h1 id="cap-02">Capítulo 2 · Crear la cuenta y entrar</h1>
+<h2 id="cap-02-para-qué-sirve">Para qué sirve</h2>
+<p>Este capítulo explica cómo <strong>crear su cuenta de propietario</strong>, <strong>verificar el correo</strong>, <strong>iniciar sesión</strong>, <strong>recuperar la contraseña</strong> si la olvida y <strong>cerrar sesión</strong>.</p>
+<blockquote>Si es <strong>camarero o cocinero</strong>, no necesita crear la cuenta desde cero: su propietario o encargado le dará un <strong>código QR de invitación</strong> (Capítulo 9). Si es <strong>cliente</strong>, vaya al Capítulo <a href="#cap-29">29</a>.</blockquote>
+<h2 id="cap-02-antes-de-empezar">Antes de empezar</h2>
+<ul><li>Un <strong>correo electrónico</strong> al que tenga acceso: le llegará el enlace de verificación.</li><li>Una <strong>contraseña</strong> que cumpla estas reglas: <strong>mínimo 8 caracteres, con una mayúscula, una minúscula y un número</strong>.</li></ul>
+<h2 id="cap-02-crear-la-cuenta-de-propietario">Crear la cuenta de propietario</h2>
+<ol><li>En la página de bienvenida pulse <strong>Empezar gratis</strong>. La prueba es de 30 días, sin tarjeta y sin permanencia.</li><li>Se abre el formulario <strong>Crear cuenta</strong>. Verá un aviso verde que dice <strong>«Registrándose como Propietario»</strong>.</li><li>Escriba su <strong>correo electrónico</strong>.</li><li>Escriba la <strong>contraseña</strong> y repítala en <strong>Confirmar contraseña</strong>.</li><li>Marque la casilla <strong>«He leído y acepto la Política de uso y privacidad de datos»</strong>. Puede pulsar el enlace para leer el texto antes de aceptar. Sin este paso no se puede continuar.</li><li>Pulse <strong>Registrarse</strong>.</li></ol>
+<figure><img src="02_Crear_cuenta_y_entrar/imagenes/02-registro-propietario.png" alt="Formulario de registro de propietario"><figcaption>Formulario de registro de propietario</figcaption></figure>
+<h2 id="cap-02-verificar-el-correo">Verificar el correo</h2>
+<p>Tras registrarse, Tapapps le muestra un mensaje indicando que ha enviado un correo a su dirección.</p>
+<ol><li>Abra su bandeja de entrada (mire también la carpeta de <strong>spam</strong>).</li><li>Pulse el <strong>enlace de verificación</strong> del mensaje.</li><li>Verá la pantalla <strong>«¡Cuenta verificada!»</strong>. Pulse <strong>Ir a iniciar sesión</strong>.</li></ol>
+<p>Si el enlace <strong>no es válido o ha caducado</strong>, aparecerá <strong>«No se pudo verificar»</strong>. En ese caso solicite uno nuevo registrándose de nuevo o desde la pantalla de inicio de sesión.</p>
+<h2 id="cap-02-iniciar-sesión">Iniciar sesión</h2>
+<ol><li>Abra Tapapps y pulse <strong>Inicia sesión</strong> (arriba a la derecha en la página de bienvenida).</li><li>Escriba su <strong>correo electrónico</strong> y su <strong>contraseña</strong>.</li><li>Pulse <strong>Iniciar sesión</strong>.</li></ol>
+<figure><img src="02_Crear_cuenta_y_entrar/imagenes/01-inicio-sesion.png" alt="Pantalla de inicio de sesión"><figcaption>Pantalla de inicio de sesión</figcaption></figure>
+<p>Si es la primera vez y todavía no tiene establecimiento, Tapapps le guiará para crear el primero (Capítulo 5). Si ya lo tiene, llegará a la pantalla de <strong>Inicio</strong>.</p>
+<blockquote>Si los datos no son correctos, verá <strong>«Credenciales incorrectas. Por favor, inténtelo de nuevo»</strong>. Compruebe que no hay espacios de más ni mayúsculas activadas.</blockquote>
+<h2 id="cap-02-si-ha-olvidado-la-contraseña">Si ha olvidado la contraseña</h2>
+<ol><li>En la pantalla de inicio de sesión pulse <strong>¿Olvidaste tu contraseña?</strong>.</li><li>Escriba el <strong>correo</strong> de su cuenta y pulse <strong>Enviar enlace</strong>.</li><li>Revise su correo y pulse el enlace que recibirá.</li><li>Elija una <strong>nueva contraseña</strong> (con las mismas reglas de antes), confírmela y pulse <strong>Cambiar contraseña</strong>.</li><li>Pulse <strong>Ir a iniciar sesión</strong> y entre con la nueva.</li></ol>
+<figure><img src="02_Crear_cuenta_y_entrar/imagenes/03-recuperar-contrasena.png" alt="Recuperar contraseña"><figcaption>Recuperar contraseña</figcaption></figure>
+<p>Por seguridad, Tapapps muestra siempre el mismo mensaje —<em>«Si el email existe en Tapapps, recibirá un enlace…»</em>— exista o no la cuenta. Si no le llega nada, compruebe que escribió bien la dirección y mire en spam.</p>
+<h2 id="cap-02-cambiar-el-idioma-antes-de-entrar">Cambiar el idioma antes de entrar</h2>
+<p>En todas las pantallas de acceso, arriba a la derecha, aparecen los códigos <strong>ES | EN | FR | DE | IT</strong>. Pulse el de su idioma y la pantalla cambia al instante.</p>
+<h2 id="cap-02-cerrar-sesión">Cerrar sesión</h2>
+<p>Abra el <strong>menú de usuario</strong> (el icono de la persona, arriba a la derecha) y pulse <strong>Cerrar sesión</strong>. Hágalo siempre que use un dispositivo que no sea suyo.</p>
+<h2 id="cap-02-consejos">Consejos</h2>
+<ul><li>Use una contraseña que <strong>no repita</strong> la de otros servicios.</li><li>Si comparte tableta con otros empleados, no deje la sesión del propietario abierta: use el <strong>cambio de usuario por PIN</strong> (Capítulo 9).</li></ul>
+<h2 id="cap-02-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No puedo pulsar <strong>Registrarse</strong></td><td>Falta marcar la casilla de aceptación de la política de uso</td></tr><tr><td>Me dice que la contraseña no es válida</td><td>Debe tener 8 caracteres o más, con una mayúscula, una minúscula y un número</td></tr><tr><td>No me llega el correo de verificación</td><td>Mire en spam, espere unos minutos y, si no llega, vuelva a registrarse con el mismo correo</td></tr><tr><td>El enlace del correo no funciona</td><td>Habrá caducado: pida uno nuevo</td></tr><tr><td>Entro, pero solo veo la carta</td><td>Su cuenta es de <strong>cliente</strong>, no de personal. Use la cuenta con la que se registró como propietario</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-03">
+<h1 id="cap-03">Capítulo 3 · Recorrido por la aplicación</h1>
+<h2 id="cap-03-para-qué-sirve">Para qué sirve</h2>
+<p>Antes de configurar nada, conviene saber <strong>dónde está cada cosa</strong>. Este capítulo recorre la pantalla de Tapapps: la cabecera, la barra de navegación, el menú de usuario y los avisos de sala.</p>
+<h2 id="cap-03-las-cuatro-zonas-de-la-pantalla">Las cuatro zonas de la pantalla</h2>
+<figure><img src="03_Recorrido_por_la_aplicacion/imagenes/01-inicio.png" alt="Pantalla de inicio de Tapapps"><figcaption>Pantalla de inicio de Tapapps</figcaption></figure>
+<ol><li><strong>Cabecera (arriba).</strong> A la izquierda, el logotipo. En el centro, el <strong>indicador de camarero activo</strong> («Sin identificar» hasta que alguien se identifique con su PIN; Capítulo 9) y, si hay una mesa seleccionada, su nombre. A la derecha, los botones propios de cada sección y el <strong>menú de usuario</strong>.</li><li><strong>Avisos de sala (bajo la cabecera).</strong> Etiquetas de colores con lo que está pasando en el salón: «Mesa 5 Ha añadido productos», «Mesa 3 Ha llamado al camarero»… (Capítulo <a href="#cap-19">19</a>).</li><li><strong>Contenido.</strong> Lo que muestre la sección en la que está.</li><li><strong>Barra de navegación (abajo).</strong> Cinco secciones: <strong>Inicio, Mesas, Carta, Comandas y Cocina</strong>. La sección activa se marca en color.</li></ol>
+<h2 id="cap-03-las-secciones">Las secciones</h2>
+<div class="tabla"><table><thead><tr><th>Sección</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><strong>Inicio</strong></td><td>Resumen del establecimiento, invitaciones por QR, caja, reservas y aviso al equipo (Capítulo <a href="#cap-12">12</a>)</td></tr><tr><td><strong>Mesas</strong></td><td>Plano del local con el estado de cada mesa (Capítulos 6 y <a href="#cap-13">13</a>)</td></tr><tr><td><strong>Carta</strong></td><td>La carta y, para propietario y encargado, su edición y las ofertas (Capítulos 7, 8 y <a href="#cap-24">24</a>)</td></tr><tr><td><strong>Comandas</strong></td><td>Pedidos de cada mesa; también el historial (Capítulo <a href="#cap-14">14</a>)</td></tr><tr><td><strong>Cocina</strong></td><td>Cola de preparación (Capítulo <a href="#cap-17">17</a>)</td></tr></tbody></table></div>
+<p>Además existe la sección <strong>Cuenta</strong> (perfil, establecimientos, configuración y suscripción), a la que se llega desde el menú de usuario.</p>
+<figure><img src="03_Recorrido_por_la_aplicacion/imagenes/03-mesas.png" alt="Mesas"><figcaption>Mesas</figcaption></figure>
+<h2 id="cap-03-el-menú-de-usuario">El menú de usuario</h2>
+<p>Pulse el <strong>icono de la persona</strong>, arriba a la derecha.</p>
+<figure><img src="03_Recorrido_por_la_aplicacion/imagenes/02-menu-usuario.png" alt="Menú de usuario"><figcaption>Menú de usuario</figcaption></figure>
+<div class="tabla"><table><thead><tr><th>Opción</th><th>Qué hace</th></tr></thead><tbody><tr><td><strong>Cambiar de usuario</strong></td><td>Identifica a otro empleado con su PIN en el mismo dispositivo (Capítulo 9)</td></tr><tr><td><strong>Activar edición</strong></td><td>Aparece en <strong>Mesas</strong> y en <strong>Carta</strong> para el propietario: muestra los botones para crear y editar (Capítulos 6 y 7)</td></tr><tr><td><strong>Pantalla de cliente</strong></td><td>Abre la ventana para el segundo monitor (Capítulo <a href="#cap-25">25</a>)</td></tr><tr><td><strong>Idioma</strong></td><td>ES · EN · FR · DE · IT</td></tr><tr><td><strong>Apariencia</strong></td><td>Tema claro u oscuro</td></tr><tr><td><strong>Perfil / Mis Establecimientos / Configuración / Suscripción</strong></td><td>Las cuatro pestañas de <strong>Cuenta</strong></td></tr><tr><td><strong>Cerrar sesión</strong></td><td>Sale de la aplicación</td></tr></tbody></table></div>
+<h2 id="cap-03-la-carta-como-ejemplo-de-pantalla-de-trabajo">La carta como ejemplo de pantalla de trabajo</h2>
+<figure><img src="03_Recorrido_por_la_aplicacion/imagenes/04-carta.png" alt="Carta"><figcaption>Carta</figcaption></figure>
+<p>En la Carta ve las categorías con sus productos, los productos habituales arriba y, si es propietario o encargado, el panel de <strong>Ofertas</strong>.</p>
+<h2 id="cap-03-colores-y-estados">Colores y estados</h2>
+<p>Tapapps usa siempre el mismo código de colores en las mesas:</p>
+<div class="tabla"><table><thead><tr><th>Color</th><th>Significado</th></tr></thead><tbody><tr><td>Verde</td><td>Mesa <strong>libre</strong></td></tr><tr><td>Azul</td><td>Mesa <strong>ocupada</strong></td></tr><tr><td>Naranja</td><td>Mesa <strong>unida</strong> a otra</td></tr><tr><td>Borde amarillo</td><td>El cliente ha <strong>llamado al camarero</strong></td></tr><tr><td>Borde rojo</td><td>El cliente ha <strong>pedido la cuenta</strong></td></tr><tr><td>Borde azul intenso</td><td>El cliente ha <strong>añadido productos</strong> (pendientes de confirmar)</td></tr></tbody></table></div>
+<h2 id="cap-03-consejos">Consejos</h2>
+<ul><li>Si algo no se actualiza, abra <strong>Cuenta → Mis Establecimientos</strong> y pulse <strong>Borrar caché y reiniciar</strong> (al pie; también muestra la versión instalada).</li><li>Puede cambiar el idioma o el tema sin salir de lo que está haciendo.</li></ul>
+<h2 id="cap-03-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No veo la opción «Activar edición»</td><td>Solo aparece a propietarios, y solo dentro de Mesas o Carta</td></tr><tr><td>No veo la sección Cocina o Mesas</td><td>Su perfil no la incluye (los clientes solo ven la carta)</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-04">
+<h1 id="cap-04">Capítulo 4 · Probar con el entorno de demostración</h1>
+<h2 id="cap-04-para-qué-sirve">Para qué sirve</h2>
+<p>Puede conocer Tapapps <strong>sin crear ninguna cuenta ni configurar nada</strong>. Hay dos formas de probarlo con datos de ejemplo.</p>
+<h2 id="cap-04-opción-1-entrar-en-la-demostración-sin-registrarse">Opción 1 · Entrar en la demostración (sin registrarse)</h2>
+<ol><li>En la página de bienvenida pulse <strong>Ver una demostración</strong>.</li><li>Tapapps le avisa: <em>«Vas a entrar en un restaurante de ejemplo. Tres meses de actividad ficticia: mesas, comandas, cajas y estadísticas. Puedes trastear sin miedo — no es un negocio real y nada de lo que hagas se guarda para siempre.»</em></li><li>Pulse <strong>Entrar en la demostración</strong>.</li></ol>
+<p>Dentro verá una banda permanente que dice <strong>«Modo demostración · los datos son de ejemplo»</strong>, con dos botones:</p>
+<ul><li><strong>Salir</strong>, para volver a la página de bienvenida.</li><li><strong>Crear mi cuenta</strong>, para registrarse de verdad.</li></ul>
+<h3 id="cap-04-límites-de-la-demostración">Límites de la demostración</h3>
+<ul><li>La sesión <strong>caduca</strong> pasada una hora; entonces aparece <em>«La demostración ha caducado»</em> y puede <strong>Volver a entrar</strong>.</li><li>Algunas acciones están bloqueadas: crear o borrar establecimientos, la facturación y los ajustes del sistema. Si intenta una, verá <em>«Esta acción no está disponible en el modo demostración»</em>.</li></ul>
+<h2 id="cap-04-opción-2-crear-su-propio-establecimiento-de-demostración">Opción 2 · Crear su propio establecimiento de demostración</h2>
+<p>Si ya tiene cuenta de propietario y aún <strong>no ha creado ningún establecimiento</strong>, la pantalla de Inicio le ofrece <strong>Crear establecimiento demo</strong> junto a <strong>Crear mi establecimiento</strong>. Se genera un local de ejemplo, con mesas y carta, en el que puede practicar los capítulos de este manual antes de montar el suyo.</p>
+<blockquote>Los establecimientos demo <strong>no cuentan</strong> para el límite de establecimientos de su plan.</blockquote>
+<h2 id="cap-04-consejos">Consejos</h2>
+<ul><li>Use la demostración para <strong>ensayar el cobro, la cocina y la pantalla de cliente</strong> sin miedo a equivocarse.</li><li>Cuando se decida, cree su cuenta (Capítulo 2) y su establecimiento real (Capítulo 5).</li></ul>
+<h2 id="cap-04-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>«Ahora mismo no hay ninguna demostración disponible»</td><td>Inténtelo de nuevo en unos minutos</td></tr><tr><td>La demostración se cerró sola</td><td>Es normal a la hora de entrar: pulse <strong>Volver a entrar</strong></td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-05">
+<h1 id="cap-05">Capítulo 5 · Crear tu establecimiento</h1>
+<h2 id="cap-05-para-qué-sirve">Para qué sirve</h2>
+<p>El <strong>establecimiento</strong> es su bar o restaurante dentro de Tapapps: de él cuelgan las mesas, la carta, el equipo, las cajas y las estadísticas. Un propietario puede tener <strong>varios establecimientos</strong>, cada uno con su suscripción.</p>
+<h2 id="cap-05-antes-de-empezar">Antes de empezar</h2>
+<p>Debe haber iniciado sesión como <strong>propietario</strong> (Capítulo 2). Es útil tener a mano el nombre y la dirección del local y, si va a imprimir tickets, los datos fiscales de la empresa.</p>
+<h2 id="cap-05-crear-el-primer-establecimiento">Crear el primer establecimiento</h2>
+<p>Si todavía no tiene ninguno, la pantalla de <strong>Inicio</strong> le recibe con <em>«Empieza creando tu establecimiento»</em> y el botón <strong>Crear mi establecimiento</strong>. Tapapps le guía paso a paso: primero el establecimiento, luego <strong>las mesas</strong> (Capítulo 6) y después <strong>la carta</strong> (Capítulo 7).</p>
+<h2 id="cap-05-crear-otro-establecimiento">Crear otro establecimiento</h2>
+<ol><li>Abra el menú de usuario → <strong>Mis Establecimientos</strong>.</li><li>Pulse <strong>Crear establecimiento</strong>.</li><li>Rellene el formulario y guarde.</li></ol>
+<figure><img src="05_Crear_tu_establecimiento/imagenes/01-mis-establecimientos.png" alt="Lista de establecimientos"><figcaption>Lista de establecimientos</figcaption></figure>
+<p>La lista muestra cada establecimiento con su ciudad y su tipo (restaurante, bar…). Pulse uno para abrir su ficha.</p>
+<blockquote>Si su plan tiene un <strong>límite de establecimientos</strong>, Tapapps se lo indicará al intentar crear uno más.</blockquote>
+<h2 id="cap-05-la-ficha-del-establecimiento">La ficha del establecimiento</h2>
+<figure><img src="05_Crear_tu_establecimiento/imagenes/02-editar-establecimiento.png" alt="Ficha: pestaña Editar"><figcaption>Ficha: pestaña Editar</figcaption></figure>
+<p>Al abrir un establecimiento verá seis pestañas:</p>
+<div class="tabla"><table><thead><tr><th>Pestaña</th><th>Contenido</th><th>Capítulo</th></tr></thead><tbody><tr><td><strong>Editar</strong></td><td>Nombre, dirección, mensajes de bienvenida, cabecera y pie de ticket</td><td>10</td></tr><tr><td><strong>Trabajadores</strong></td><td>Equipo y PIN</td><td>9</td></tr><tr><td><strong>Invitaciones QR</strong></td><td>Invitar a trabajadores y clientes</td><td>9</td></tr><tr><td><strong>Datos y exportaciones</strong></td><td>Descargas mensuales</td><td>27</td></tr><tr><td><strong>Cajas</strong></td><td>Histórico de cajas</td><td>23</td></tr><tr><td><strong>Estadísticas de Negocio</strong></td><td>Ventas y actividad</td><td>26</td></tr></tbody></table></div>
+<h2 id="cap-05-cambiar-de-establecimiento">Cambiar de establecimiento</h2>
+<p>Si tiene varios, Tapapps trabaja con el <strong>establecimiento actual</strong>. Todo lo que ve (mesas, carta, cocina) pertenece a él. Cámbielo desde la lista de <strong>Mis Establecimientos</strong>.</p>
+<h2 id="cap-05-consejos">Consejos</h2>
+<ul><li>Dé al establecimiento el <strong>nombre que verán sus clientes</strong>: aparece en su pantalla y en los recibos.</li><li>Rellene la <strong>ciudad y el código postal</strong>: sirven para los documentos del local.</li></ul>
+<h2 id="cap-05-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No puedo crear más establecimientos</td><td>Ha alcanzado el límite de su plan</td></tr><tr><td>No veo las pestañas de Trabajadores o Cajas</td><td>Solo propietario y encargado las tienen</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-06">
+<h1 id="cap-06">Capítulo 6 · Montar las mesas</h1>
+<h2 id="cap-06-para-qué-sirve">Para qué sirve</h2>
+<p>Las mesas son la base del servicio: sobre ellas se abren sesiones, se toman comandas y se cobra. Aquí aprenderá a <strong>crearlas, editarlas y colocarlas</strong> en un plano que se parezca a su local.</p>
+<h2 id="cap-06-antes-de-empezar">Antes de empezar</h2>
+<ul><li>Debe ser <strong>propietario</strong> (o encargado con permiso de edición).</li><li>Tenga a mano cuántas mesas hay, para cuántas personas y, si las agrupa, en qué zonas (Interior, Terraza…).</li></ul>
+<h2 id="cap-06-ver-las-mesas-cuadrícula-y-plano">Ver las mesas: cuadrícula y plano</h2>
+<p>En <strong>Mesas</strong>, arriba a la derecha hay dos botones: <strong>Cuadrícula</strong> y <strong>Mapa</strong>.</p>
+<figure><img src="06_Montar_las_mesas/imagenes/01-cuadricula.png" alt="Cuadrícula de mesas"><figcaption>Cuadrícula de mesas</figcaption></figure>
+<p>Cada tarjeta muestra el nombre, las personas, la zona y el estado: <strong>Libre</strong>, <strong>Ocupada</strong> o <strong>Unida</strong>. En el <strong>Mapa</strong> las mesas aparecen colocadas como en su local:</p>
+<figure><img src="06_Montar_las_mesas/imagenes/05-plano.png" alt="Plano de mesas"><figcaption>Plano de mesas</figcaption></figure>
+<h2 id="cap-06-activar-el-modo-edición">Activar el modo edición</h2>
+<ol><li>Abra el menú de usuario y pulse <strong>Activar edición</strong>.</li><li>En cada mesa aparece un <strong>lápiz</strong> y, abajo a la derecha, un botón verde <strong>+</strong> para añadir mesas.</li></ol>
+<figure><img src="06_Montar_las_mesas/imagenes/02-modo-edicion.png" alt="Modo edición"><figcaption>Modo edición</figcaption></figure>
+<h2 id="cap-06-crear-una-mesa">Crear una mesa</h2>
+<ol><li>En modo edición, pulse el botón verde <strong>+</strong>.</li><li>Complete el formulario:</li></ol>
+<div class="tabla"><table><thead><tr><th>Campo</th><th>Qué poner</th></tr></thead><tbody><tr><td><strong>Nombre / Número</strong></td><td>«Mesa 12», «Barra 1»… (obligatorio)</td></tr><tr><td><strong>Personas</strong></td><td>Capacidad (obligatorio)</td></tr><tr><td><strong>Zona</strong></td><td>Interior, Terraza… (opcional)</td></tr><tr><td><strong>Tamaño</strong></td><td>Cómo de grande se dibuja en el plano</td></tr></tbody></table></div>
+<ol><li>Pulse <strong>Guardar</strong>.</li></ol>
+<figure><img src="06_Montar_las_mesas/imagenes/04-nueva-mesa.png" alt="Nueva mesa"><figcaption>Nueva mesa</figcaption></figure>
+<h2 id="cap-06-editar-o-eliminar-una-mesa">Editar o eliminar una mesa</h2>
+<ol><li>En modo edición, pulse el <strong>lápiz</strong> de la mesa.</li><li>Cambie lo que necesite y pulse <strong>Guardar</strong>; o pulse <strong>Eliminar mesa</strong>, en rojo, para borrarla.</li></ol>
+<figure><img src="06_Montar_las_mesas/imagenes/03-editar-mesa.png" alt="Editar mesa"><figcaption>Editar mesa</figcaption></figure>
+<h2 id="cap-06-colocar-las-mesas-en-el-plano">Colocar las mesas en el plano</h2>
+<ol><li>Cambie a la vista <strong>Mapa</strong>.</li><li>Con la edición activada, <strong>arrastre</strong> cada mesa a su sitio. Verá la ayuda <em>«Arrastre las mesas para posicionarlas en el plano»</em>.</li></ol>
+<h2 id="cap-06-unir-y-separar-mesas">Unir y separar mesas</h2>
+<p>Para grupos grandes puede <strong>unir</strong> dos mesas: la secundaria pasa a estado <strong>Unida</strong> (naranja) y muestra a cuál está unida («Mesa 8»), y la principal indica «+1». Puede <strong>separarlas</strong> cuando termine el grupo.</p>
+<h2 id="cap-06-desactivar-el-modo-edición">Desactivar el modo edición</h2>
+<p>Vuelva al menú de usuario y pulse de nuevo la opción (ahora dirá <strong>Desactivar edición</strong>). Así evita mover o borrar una mesa sin querer durante el servicio.</p>
+<h2 id="cap-06-consejos">Consejos</h2>
+<ul><li>Active la edición <strong>solo cuando vaya a cambiar el plano</strong>.</li><li>Nombre las mesas con un criterio sencillo (números seguidos), también lo verán los clientes.</li></ul>
+<h2 id="cap-06-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No veo el lápiz ni el botón +</td><td>Active la edición desde el menú de usuario</td></tr><tr><td>No puedo eliminar una mesa</td><td>Mientras tenga una sesión abierta, ciérrela antes (Capítulo <a href="#cap-13">13</a>)</td></tr><tr><td>El plano se ve desordenado</td><td>Arrastre las mesas en la vista Mapa</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-07">
+<h1 id="cap-07">Capítulo 7 · Montar la carta</h1>
+<h2 id="cap-07-para-qué-sirve">Para qué sirve</h2>
+<p>La carta es lo que ven camareros y clientes al pedir. Se organiza en <strong>categorías</strong> (Entrantes, Principales, Postres…) que contienen <strong>productos</strong>, cada uno con su precio, IVA, alérgenos y foto.</p>
+<h2 id="cap-07-antes-de-empezar">Antes de empezar</h2>
+<ul><li>Sea <strong>propietario</strong> o <strong>encargado</strong>.</li><li>Prepare, si puede, las fotos de los platos (JPG, PNG o WebP, hasta 5 MB).</li></ul>
+<h2 id="cap-07-activar-la-edición">Activar la edición</h2>
+<p>En <strong>Carta</strong>, abra el menú de usuario y pulse <strong>Activar edición</strong>. Aparecen los botones para añadir y editar.</p>
+<figure><img src="07_Montar_la_carta/imagenes/01-modo-edicion.png" alt="Carta en modo edición"><figcaption>Carta en modo edición</figcaption></figure>
+<h2 id="cap-07-crear-una-categoría">Crear una categoría</h2>
+<ol><li>Al final de la lista, pulse <strong>+ Nueva categoría</strong>.</li><li>Escriba el nombre en el idioma principal (y en el segundo, si lo usa).</li><li>Deje marcada <strong>Categoría activa</strong> para que se vea y guarde.</li></ol>
+<figure><img src="07_Montar_la_carta/imagenes/02-nueva-categoria.png" alt="Nueva categoría"><figcaption>Nueva categoría</figcaption></figure>
+<h2 id="cap-07-crear-un-producto">Crear un producto</h2>
+<ol><li>En la cabecera de la categoría pulse el <strong>+</strong> verde.</li><li>Rellene el formulario.</li></ol>
+<figure><img src="07_Montar_la_carta/imagenes/03-nuevo-producto.png" alt="Nuevo producto"><figcaption>Nuevo producto</figcaption></figure>
+<div class="tabla"><table><thead><tr><th>Campo</th><th>Qué poner</th></tr></thead><tbody><tr><td><strong>Nombre</strong></td><td>En el idioma principal (obligatorio) y, si quiere, en el segundo idioma</td></tr><tr><td><strong>Descripción</strong></td><td>Opcional, en cada idioma</td></tr><tr><td><strong>Precio (€)</strong></td><td>Obligatorio, mayor que 0</td></tr><tr><td><strong>Tipo de IVA</strong></td><td>Por defecto 10 % (Reducido); elija el que corresponda</td></tr><tr><td><strong>Abreviatura visual</strong></td><td>Hasta 4 letras, para identificarlo rápido</td></tr><tr><td><strong>Nivel de consumo</strong></td><td>Un número que ordena los productos más pedidos</td></tr><tr><td><strong>Sección de preparación</strong></td><td>Cocina, Barra 1, 2, 3, Otros… Define a qué pantalla de cocina va (Capítulo <a href="#cap-17">17</a>)</td></tr><tr><td><strong>Imagen del producto</strong></td><td>Pulse o arrastre la foto</td></tr><tr><td><strong>Alérgenos</strong></td><td>Los 14 alérgenos de la UE (gluten, lácteos, huevos…)</td></tr></tbody></table></div>
+<figure><img src="07_Montar_la_carta/imagenes/04-nuevo-producto-2.png" alt="Resto del formulario"><figcaption>Resto del formulario</figcaption></figure>
+<ol><li>Pulse <strong>Guardar</strong>.</li></ol>
+<h2 id="cap-07-editar-ocultar-o-agotar-un-producto">Editar, ocultar o agotar un producto</h2>
+<ul><li><strong>Editar:</strong> pulse el <strong>lápiz</strong> del producto.</li><li><strong>Agotado:</strong> marque el producto como <strong>No disponible</strong>; deja de poder pedirse y, si formaba parte de una oferta, la oferta desaparece de la pantalla de cliente (Capítulo <a href="#cap-24">24</a>). Cocina también puede marcarlo.</li><li><strong>Ocultar una categoría entera:</strong> edítela y desmarque <strong>Categoría activa</strong>.</li></ul>
+<h2 id="cap-07-idiomas-de-la-carta">Idiomas de la carta</h2>
+<p>En <strong>Cuenta → Configuración → Carta</strong> elige en qué idiomas escribe su carta: el <strong>principal es obligatorio</strong> y puede añadir <strong>otros dos</strong>. Lo que escriba ahí es contenido suyo: Tapapps no lo traduce.</p>
+<h2 id="cap-07-consejos">Consejos</h2>
+<ul><li>Con <strong>foto</strong> el plato se vende mejor: en la vista visual se ve más grande.</li><li>Rellene los <strong>alérgenos</strong> siempre: el cliente los ve, y cocina recibe un aviso al preparar.</li><li>Al terminar, <strong>desactive la edición</strong> para evitar cambios accidentales.</li></ul>
+<h2 id="cap-07-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No puedo guardar el producto</td><td>Falta el nombre o el precio</td></tr><tr><td>La imagen no se sube</td><td>Compruebe el formato (JPG, PNG, WebP) y que pese menos de 5 MB</td></tr><tr><td>No veo el botón +</td><td>Active la edición (menú de usuario)</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-08">
+<h1 id="cap-08">Capítulo 8 · Modificadores de producto</h1>
+<h2 id="cap-08-para-qué-sirve">Para qué sirve</h2>
+<p>Un <strong>modificador</strong> permite personalizar un producto al pedirlo: el <strong>punto de la carne</strong>, el tipo de pan, una salsa… Se muestra al camarero (y al cliente) al añadir el producto y viaja hasta la pantalla de cocina.</p>
+<h2 id="cap-08-antes-de-empezar">Antes de empezar</h2>
+<p>Cree primero el producto (Capítulo 7) y active la edición de la carta.</p>
+<h2 id="cap-08-crear-un-modificador">Crear un modificador</h2>
+<ol><li>En la tarjeta del producto pulse el botón de <strong>Modificadores</strong> (el icono de reguladores, junto al lápiz).</li><li>Pulse <strong>Añadir modificador</strong> y complete:</li></ol>
+<div class="tabla"><table><thead><tr><th>Campo</th><th>Qué poner</th></tr></thead><tbody><tr><td><strong>Nombre del modificador</strong></td><td>«Punto de la carne» (idioma principal; el segundo, opcional)</td></tr><tr><td><strong>Obligatorio</strong></td><td>Si lo marca, hay que elegir una opción para poder pedir el producto</td></tr><tr><td><strong>Permite texto libre</strong></td><td>Además de las opciones, se puede escribir una nota</td></tr><tr><td><strong>Opciones</strong></td><td>Mínimo <strong>2</strong>. Cada una con su etiqueta y, si procede, un <strong>precio extra</strong></td></tr></tbody></table></div>
+<figure><img src="08_Modificadores_de_producto/imagenes/01-anadir-modificador.png" alt="Añadir modificador"><figcaption>Añadir modificador</figcaption></figure>
+<ol><li>Pulse <strong>Guardar</strong>.</li></ol>
+<blockquote>Con <strong>Añadir opción</strong> puede incluir todas las que necesite. La cruz roja elimina una opción.</blockquote>
+<h2 id="cap-08-cómo-se-ve-al-pedir">Cómo se ve al pedir</h2>
+<p>Al añadir un producto con modificadores, Tapapps abre una ventana para <strong>seleccionar modificadores</strong>. Los obligatorios se marcan con un asterisco (por ejemplo, <em>Punto\*</em>). Las opciones elegidas aparecen en la comanda y en la tarjeta de cocina.</p>
+<h2 id="cap-08-editar-o-eliminar">Editar o eliminar</h2>
+<p>Vuelva al botón de <strong>Modificadores</strong> del producto, edite el modificador o elimínelo.</p>
+<h2 id="cap-08-consejos">Consejos</h2>
+<ul><li>Use <strong>obligatorio</strong> solo cuando el plato no se pueda preparar sin esa decisión (el punto de la carne).</li><li>Para peticiones puntuales («sin cebolla»), active <strong>texto libre</strong> en lugar de crear una opción para cada caso.</li></ul>
+<h2 id="cap-08-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No me deja guardar</td><td>Necesita al menos dos opciones con etiqueta</td></tr><tr><td>Los clientes no pueden pedir un producto</td><td>Tiene un modificador obligatorio sin opciones válidas: revíselo</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-09">
+<h1 id="cap-09">Capítulo 9 · Equipo y permisos</h1>
+<h2 id="cap-09-para-qué-sirve">Para qué sirve</h2>
+<p>Aquí aprenderá a <strong>dar acceso a su equipo</strong> (camareros, cocineros, encargados) con un código QR, a asignarles un <strong>PIN personal</strong> y a <strong>cambiar de usuario</strong> en un dispositivo compartido.</p>
+<h2 id="cap-09-los-roles">Los roles</h2>
+<div class="tabla"><table><thead><tr><th>Rol</th><th>Qué hace</th></tr></thead><tbody><tr><td><strong>Propietario</strong></td><td>Gestiona todo el negocio</td></tr><tr><td><strong>Encargado</strong></td><td>Gestiona el local: carta, mesas, ofertas, equipo</td></tr><tr><td><strong>Camarero</strong></td><td>Abre mesas, toma comandas, confirma pedidos de clientes, cobra</td></tr><tr><td><strong>Cocina</strong></td><td>Trabaja con la pantalla de cocina y marca productos agotados</td></tr></tbody></table></div>
+<blockquote>La tabla completa de permisos está en el <strong>Anexo <a href="#cap-B">B</a></strong>.</blockquote>
+<h2 id="cap-09-invitar-a-un-trabajador-con-un-qr">Invitar a un trabajador con un QR</h2>
+<p><strong>Desde Inicio:</strong></p>
+<ol><li>En la tarjeta <strong>«Vincula a un trabajador»</strong> pulse <strong>Generar invitación</strong>.</li><li>Aparece un <strong>código QR</strong> con un enlace. Pídale al trabajador que lo escanee con su móvil (o envíele el enlace con el botón de copiar).</li><li>El trabajador se registra o inicia sesión y queda vinculado al establecimiento.</li></ol>
+<p><strong>Desde la ficha del establecimiento:</strong></p>
+<ol><li><strong>Mis Establecimientos →</strong> su establecimiento <strong>→ Invitaciones QR</strong>.</li><li>Elija el <strong>Tipo de invitación</strong> (Trabajador o Cliente) y, para trabajadores, el <strong>Rol</strong> (por ejemplo, Camarero).</li><li>Pulse <strong>Generar nueva invitación</strong>.</li></ol>
+<figure><img src="09_Equipo_y_permisos/imagenes/02-invitaciones.png" alt="Invitaciones QR"><figcaption>Invitaciones QR</figcaption></figure>
+<blockquote><strong>Quién puede qué:</strong> propietario, encargado y camarero pueden <strong>generar invitaciones</strong>; <strong>eliminarlas</strong> o <strong>quitar</strong> a un trabajador es de propietario y encargado; <strong>cambiar el rol</strong> de un trabajador solo lo hace el propietario.</blockquote>
+<h2 id="cap-09-ver-y-gestionar-al-equipo">Ver y gestionar al equipo</h2>
+<p>En la pestaña <strong>Trabajadores</strong> aparece cada miembro con su rol y un indicador <strong>Con PIN / Sin PIN</strong>.</p>
+<figure><img src="09_Equipo_y_permisos/imagenes/01-trabajadores.png" alt="Trabajadores"><figcaption>Trabajadores</figcaption></figure>
+<div class="tabla"><table><thead><tr><th>Botón</th><th>Qué hace</th></tr></thead><tbody><tr><td><strong>Asignar PIN / Cambiar PIN</strong></td><td>Fija el PIN personal de 4 dígitos del trabajador</td></tr><tr><td><strong>QR</strong></td><td>Muestra su QR personal</td></tr><tr><td><strong>✕</strong></td><td>Quita al trabajador del establecimiento</td></tr></tbody></table></div>
+<h2 id="cap-09-cambiar-de-usuario-con-el-pin">Cambiar de usuario con el PIN</h2>
+<p>En una tableta compartida no hace falta cerrar sesión para cambiar de camarero:</p>
+<ol><li>Abra el menú de usuario y pulse <strong>Cambiar de usuario</strong> (o toque el indicador «Sin identificar» de la cabecera).</li><li>Introduzca su <strong>PIN</strong> en el teclado y pulse ✓.</li><li>La cabecera mostrará su nombre mientras trabaje; las acciones quedan asociadas a usted.</li></ol>
+<figure><img src="09_Equipo_y_permisos/imagenes/03-identificacion-pin.png" alt="Identificación por PIN"><figcaption>Identificación por PIN</figcaption></figure>
+<h2 id="cap-09-consejos">Consejos</h2>
+<ul><li>Cada empleado debería tener <strong>su propio PIN</strong>: así sabe quién hizo qué.</li><li>Quite del equipo a quien deje de trabajar con usted el mismo día.</li></ul>
+<h2 id="cap-09-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>El trabajador no se vincula</td><td>Pídale un QR nuevo: los códigos pueden caducar</td></tr><tr><td>Olvidé mi PIN</td><td>El propietario o el encargado lo cambia desde <strong>Trabajadores → Cambiar PIN</strong></td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-10">
+<h1 id="cap-10">Capítulo 10 · Configurar el establecimiento</h1>
+<h2 id="cap-10-para-qué-sirve">Para qué sirve</h2>
+<p>Ajustes que personalizan el establecimiento: los <strong>mensajes de bienvenida</strong>, los datos de <strong>tickets y facturas</strong>, los <strong>avisos de sala</strong> y cómo se muestra la <strong>carta</strong>.</p>
+<h2 id="cap-10-datos-y-mensajes-del-establecimiento">Datos y mensajes del establecimiento</h2>
+<p>En <strong>Mis Establecimientos →</strong> su local <strong>→ Editar</strong>:</p>
+<figure><img src="10_Configurar_el_establecimiento/imagenes/01-datos.png" alt="Datos del establecimiento"><figcaption>Datos del establecimiento</figcaption></figure>
+<div class="tabla"><table><thead><tr><th>Bloque</th><th>Qué contiene</th></tr></thead><tbody><tr><td><strong>Nombre del establecimiento</strong></td><td>Nombre, calle, ciudad y código postal</td></tr><tr><td><strong>Mensajes de bienvenida</strong></td><td>Uno <strong>para clientes</strong> (se les muestra al entrar por QR) y otro <strong>para camareros</strong> (lo ven solo los trabajadores; aparece en Inicio como <em>Aviso al equipo</em>). Hasta 1000 caracteres cada uno</td></tr><tr><td><strong>Tickets y facturas</strong></td><td><strong>Cabecera</strong> (denominación de la empresa, CIF/NIF, domicilio fiscal, teléfono, correo, web) y <strong>pie de página</strong>. Salen impresos en el ticket</td></tr></tbody></table></div>
+<p>Pulse <strong>Guardar</strong> al terminar, o <strong>Descartar</strong> para deshacer los cambios. Si intenta salir con cambios sin guardar, Tapapps le pregunta qué hacer.</p>
+<h2 id="cap-10-configuración-de-cuenta">Configuración de Cuenta</h2>
+<p>En el menú de usuario → <strong>Configuración</strong> hay ajustes generales del establecimiento.</p>
+<figure><img src="10_Configurar_el_establecimiento/imagenes/02-configuracion.png" alt="Configuración"><figcaption>Configuración</figcaption></figure>
+<h3 id="cap-10-avisos-de-sala">Avisos de sala</h3>
+<p>Elija qué avisos genera la aplicación y cómo se notifican (Capítulo <a href="#cap-19">19</a>):</p>
+<ul><li><em>El cliente añade productos</em> / <em>llama al camarero</em> / <em>pide la cuenta</em></li><li><strong>Aviso sonoro</strong></li><li><strong>Avisar al encargado al escalar</strong></li><li><strong>Destacar si no se atiende en (min)</strong> — por defecto, 5</li><li><strong>Silencio sonoro desde / hasta</strong> — franja en la que no suena</li></ul>
+<h3 id="cap-10-carta">Carta</h3>
+<ul><li><strong>Idiomas de la carta</strong>: el principal es obligatorio; puede añadir otros dos.</li><li><strong>Modo de presentación</strong>: <em>Todos los productos</em> (por orden de creación) o <em>Destacar más consumidos</em>.</li><li><strong>Mostrar imagen del producto</strong> en cada tarjeta.</li></ul>
+<blockquote>Más abajo hay otras secciones (mesas, confirmación de productos…). Pulse <strong>Guardar</strong> en cada bloque que cambie.</blockquote>
+<h2 id="cap-10-consejos">Consejos</h2>
+<ul><li>Cuide el <strong>mensaje para camareros</strong>: es la forma de avisar al turno («hoy no hay Pepsi, ofrecer Coca-Cola»).</li><li>Rellene la <strong>cabecera del ticket</strong> antes de imprimir el primero: los datos fiscales deben ser los de su empresa.</li></ul>
+<h2 id="cap-10-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>El ticket sale sin mis datos</td><td>Complete la cabecera en <strong>Editar → Tickets y facturas</strong> y guarde</td></tr><tr><td>Los avisos no suenan</td><td>Active <strong>Aviso sonoro</strong> y compruebe la franja de silencio</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-11">
+<h1 id="cap-11">Capítulo 11 · Suscripción y facturación</h1>
+<h2 id="cap-11-para-qué-sirve">Para qué sirve</h2>
+<p>Cada establecimiento tiene su <strong>suscripción</strong> a Tapapps. Aquí verá cómo consultar el estado, pagar, gestionar la facturación y qué ocurre si la suscripción caduca.</p>
+<h2 id="cap-11-ver-el-estado">Ver el estado</h2>
+<p>Menú de usuario → <strong>Suscripción</strong>. Cada establecimiento aparece en su propia tarjeta:</p>
+<figure><img src="11_Suscripcion_y_facturacion/imagenes/01-suscripcion.png" alt="Suscripción"><figcaption>Suscripción</figcaption></figure>
+<ul><li><strong>Precio:</strong> 39 €/mes por establecimiento.</li><li><strong>Estado:</strong> <em>Activa</em>, y los días restantes.</li><li><strong>Prueba hasta / Período hasta:</strong> fechas de la prueba gratuita y del período pagado actual.</li><li><strong>Ver facturas:</strong> el listado de facturas emitidas.</li></ul>
+<h2 id="cap-11-acciones">Acciones</h2>
+<div class="tabla"><table><thead><tr><th>Botón</th><th>Qué hace</th></tr></thead><tbody><tr><td><strong>Gestionar facturación</strong></td><td>Abre el portal de pago para cambiar la tarjeta o descargar facturas</td></tr><tr><td><strong>Cancelar suscripción</strong></td><td>Da de baja el establecimiento al final del período</td></tr><tr><td><strong>Ver facturas (n)</strong></td><td>Muestra y descarga las facturas</td></tr></tbody></table></div>
+<p>El pago se realiza con tarjeta mediante una página segura de pago (Stripe): Tapapps no guarda los datos de su tarjeta.</p>
+<h2 id="cap-11-prueba-gratuita-y-avisos">Prueba gratuita y avisos</h2>
+<p>Los 30 primeros días son gratis, sin tarjeta. Cuando se acerca el final, Tapapps le muestra un <strong>recordatorio de la prueba</strong> con la opción de activar la suscripción.</p>
+<h2 id="cap-11-si-la-suscripción-caduca-o-hay-un-pago-pendiente">Si la suscripción caduca o hay un pago pendiente</h2>
+<p>Si el establecimiento queda <strong>caducado</strong> o con el <strong>pago pendiente</strong>:</p>
+<ul><li>Propietario y encargado solo pueden entrar en <strong>Cuenta</strong> para solucionarlo.</li><li>Operaciones como abrir mesas, la cocina o editar la carta quedan <strong>bloqueadas</strong> hasta regularizarlo.</li><li>Si un cobro falla, se abre un <strong>período de gracia</strong> antes del bloqueo.</li></ul>
+<p>Una vez pagado, todo vuelve a funcionar y puede <strong>reactivar</strong> una suscripción cancelada.</p>
+<h2 id="cap-11-consejos">Consejos</h2>
+<ul><li>Active la suscripción <strong>antes</strong> de que termine la prueba para no interrumpir el servicio.</li><li>Revise <strong>Ver facturas</strong> al cerrar cada mes.</li></ul>
+<h2 id="cap-11-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>Solo puedo entrar en Cuenta</td><td>La suscripción caducó o hay un pago pendiente: pague desde <strong>Suscripción</strong></td></tr><tr><td>Pagué y sigue bloqueado</td><td>Espere unos segundos y recargue; el pago se confirma automáticamente</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-12">
+<h1 id="cap-12">Capítulo 12 · Pantalla de inicio</h1>
+<h2 id="cap-12-para-qué-sirve">Para qué sirve</h2>
+<p><strong>Inicio</strong> es el panel de control del día: resume el establecimiento y da acceso rápido a las tareas más frecuentes.</p>
+<figure><img src="12_Pantalla_de_inicio/imagenes/01-inicio.png" alt="Inicio"><figcaption>Inicio</figcaption></figure>
+<h2 id="cap-12-qué-hay-en-inicio">Qué hay en Inicio</h2>
+<div class="tabla"><table><thead><tr><th>Bloque</th><th>Qué ofrece</th></tr></thead><tbody><tr><td><strong>Cabecera</strong></td><td>Nombre del establecimiento, estado del plan (<em>Plan activo</em>) y su rol</td></tr><tr><td><strong>Vincula a un trabajador</strong></td><td>Genera el QR de invitación para el equipo (Capítulo 9)</td></tr><tr><td><strong>Vincula a un cliente</strong></td><td>Genera el QR para que los clientes accedan a la carta y pidan desde el móvil</td></tr><tr><td><strong>Descargar recibo</strong></td><td>Busca un recibo por su código de 6 dígitos (Capítulo <a href="#cap-22">22</a>)</td></tr><tr><td><strong>Aviso al equipo</strong></td><td>El mensaje para camareros que escribió en la configuración</td></tr><tr><td><strong>Caja</strong></td><td>Estado de la caja del turno (Capítulo <a href="#cap-23">23</a>)</td></tr><tr><td><strong>Reservas de hoy</strong></td><td>Las reservas del día y acceso a las futuras (Capítulo <a href="#cap-18">18</a>)</td></tr></tbody></table></div>
+<h2 id="cap-12-el-qr-para-clientes">El QR para clientes</h2>
+<p>Pulse <strong>Generar invitación</strong> en «Vincula a un cliente». Se muestra el QR <strong>«Acceso para cliente»</strong> con su enlace; puede imprimirlo o mostrarlo en una pantalla en la entrada.</p>
+<figure><img src="12_Pantalla_de_inicio/imagenes/02-qr-cliente.png" alt="QR de acceso para cliente"><figcaption>QR de acceso para cliente</figcaption></figure>
+<p>El cliente lo escanea con la cámara del móvil, entra como invitado y ve la carta (Capítulo <a href="#cap-29">29</a>).</p>
+<h2 id="cap-12-ventas-del-día">Ventas del día</h2>
+<p>El resumen de ventas de hoy, ayer y la tendencia de 10 días está en <strong>Mis Establecimientos → Estadísticas de Negocio</strong> (Capítulo <a href="#cap-26">26</a>).</p>
+<h2 id="cap-12-consejos">Consejos</h2>
+<ul><li>Deje el <strong>aviso al equipo</strong> siempre actualizado: es lo primero que lee el camarero al empezar.</li><li>Abra la caja al empezar el turno (Capítulo <a href="#cap-23">23</a>).</li></ul>
+<h2 id="cap-12-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No veo las tarjetas de invitación</td><td>Su perfil no puede invitar: pídaselo al propietario o encargado</td></tr><tr><td>Inicio está casi vacío</td><td>Aún no ha creado establecimiento: siga el Capítulo 5</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-13">
+<h1 id="cap-13">Capítulo 13 · Abrir y cerrar una mesa</h1>
+<h2 id="cap-13-para-qué-sirve">Para qué sirve</h2>
+<p>Cuando se sienta un cliente, usted <strong>abre la mesa</strong>: Tapapps crea una <strong>sesión</strong> y genera un <strong>código de 4 dígitos</strong> para que el cliente pueda unirse desde su móvil. Al terminar, la mesa se <strong>cierra</strong> y vuelve a estar libre.</p>
+<h2 id="cap-13-abrir-una-mesa">Abrir una mesa</h2>
+<ol><li>En <strong>Mesas</strong>, pulse una mesa <strong>verde (Libre)</strong>.</li><li>Se abre una ventana con el nombre de la mesa. Puede indicar el <strong>nombre del cliente</strong> (opcional) y el <strong>número de comensales</strong>.</li><li>Pulse <strong>Abrir mesa</strong>.</li></ol>
+<figure><img src="13_Abrir_y_cerrar_una_mesa/imagenes/01-abrir-mesa.png" alt="Abrir mesa"><figcaption>Abrir mesa</figcaption></figure>
+<h2 id="cap-13-el-código-de-mesa">El código de mesa</h2>
+<p>Al abrirla aparece <strong>«Mesa abierta»</strong> con un código de 4 dígitos grande. <strong>Díctelo al cliente</strong> (o enséñele la pantalla): lo introducirá en su móvil para unirse a la mesa y pedir (Capítulo <a href="#cap-29">29</a>).</p>
+<figure><img src="13_Abrir_y_cerrar_una_mesa/imagenes/02-codigo-de-mesa.png" alt="Código de mesa"><figcaption>Código de mesa</figcaption></figure>
+<p>Pulse <strong>Confirmar</strong> para continuar. A la derecha se abre el panel de la mesa con su <strong>Comanda 1</strong>.</p>
+<blockquote>Si el código caduca, o quiere cambiarlo, use <strong>Opciones de la comanda → Generar nuevo código</strong>.</blockquote>
+<h2 id="cap-13-moverse-entre-mesas-abiertas">Moverse entre mesas abiertas</h2>
+<p>Cuando hay una mesa seleccionada, la cabecera muestra una etiqueta con su nombre (por ejemplo, «Mesa 2-1»). Púlsela para abrir el selector <strong>Mesas abiertas</strong>: ve cuántas líneas lleva cada una y cuánto tiempo, y puede <strong>buscar por mesa o zona</strong> para saltar de una a otra sin volver al plano.</p>
+<h2 id="cap-13-cerrar-una-mesa">Cerrar una mesa</h2>
+<ul><li><strong>Al cobrar:</strong> cuando el pago cubre toda la cuenta, Tapapps muestra <strong>«Mesa cerrada automáticamente»</strong> (Capítulo <a href="#cap-21">21</a>).</li><li><strong>Sin consumo:</strong> si la mesa no tiene productos, el panel de la mesa ofrece el botón rojo <strong>Cerrar mesa</strong>.</li></ul>
+<h2 id="cap-13-estados-de-una-mesa">Estados de una mesa</h2>
+<div class="tabla"><table><thead><tr><th>Estado</th><th>Significado</th></tr></thead><tbody><tr><td><strong>Libre</strong></td><td>Sin sesión</td></tr><tr><td><strong>Ocupada</strong></td><td>Con sesión abierta</td></tr><tr><td><strong>Unida</strong></td><td>Agrupada con otra mesa</td></tr></tbody></table></div>
+<h2 id="cap-13-consejos">Consejos</h2>
+<ul><li>Pregunte siempre el <strong>número de comensales</strong>: ayuda a dividir la cuenta.</li><li>Si dos grupos se mezclan, no abra dos veces la misma mesa: use el código de cada comanda.</li></ul>
+<h2 id="cap-13-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>El cliente no puede unirse</td><td>Compruebe que dicta el código correcto; genere uno nuevo si caducó</td></tr><tr><td>No puedo abrir la mesa</td><td>La suscripción puede estar caducada (Capítulo <a href="#cap-11">11</a>)</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-14">
+<h1 id="cap-14">Capítulo 14 · Tomar una comanda</h1>
+<h2 id="cap-14-para-qué-sirve">Para qué sirve</h2>
+<p>La <strong>comanda</strong> es el pedido de una mesa: la lista de productos que se van sirviendo y que se cobrará al final. Cada mesa puede tener <strong>hasta 5 comandas</strong> (por ejemplo, una por grupo de comensales).</p>
+<h2 id="cap-14-antes-de-empezar">Antes de empezar</h2>
+<p>La mesa debe estar abierta (Capítulo <a href="#cap-13">13</a>) y seleccionada: verá su nombre en la cabecera y el panel de la comanda a la derecha.</p>
+<h2 id="cap-14-añadir-productos">Añadir productos</h2>
+<ol><li>Vaya a <strong>Carta</strong>. El panel de la mesa aparece a la derecha.</li><li><strong>Toque un producto</strong> para añadirlo. Verá un aviso verde («Croquetas de jamón ×1»).</li><li>Cada toque suma una unidad. Los productos con <strong>modificadores</strong> abren primero una ventana para elegirlos (Capítulo 8).</li></ol>
+<p>Los productos recién añadidos aparecen como <strong>BORRADORES</strong> (en naranja).</p>
+<figure><img src="14_Tomar_una_comanda/imagenes/01-borrador.png" alt="Borrador en la comanda"><figcaption>Borrador en la comanda</figcaption></figure>
+<h2 id="cap-14-confirmar-los-borradores">Confirmar los borradores</h2>
+<p>Los borradores <strong>todavía no han llegado a cocina</strong>. Revíselos y:</p>
+<div class="tabla"><table><thead><tr><th>Botón</th><th>Qué hace</th></tr></thead><tbody><tr><td><strong>Confirmar</strong></td><td>Envía los productos a cocina</td></tr><tr><td><strong>Descartar todo</strong></td><td>Elimina todos los borradores</td></tr><tr><td><strong>Deshacer</strong> (flecha)</td><td>Quita el último producto añadido</td></tr></tbody></table></div>
+<p>Tras confirmar, cada línea muestra un <strong>reloj</strong>: está esperando en cocina.</p>
+<figure><img src="14_Tomar_una_comanda/imagenes/02-confirmada.png" alt="Comanda confirmada"><figcaption>Comanda confirmada</figcaption></figure>
+<h2 id="cap-14-añadir-una-línea-libre">Añadir una línea libre</h2>
+<p>Para algo que no está en la carta (agua sin gas, un descuento):</p>
+<ol><li>Pulse <strong>+ Libre</strong> en el pie del panel.</li><li>Escriba la <strong>descripción</strong>, la cantidad y el <strong>precio (€)</strong>.</li><li>Pulse el ✓.</li></ol>
+<figure><img src="14_Tomar_una_comanda/imagenes/03-linea-libre.png" alt="Línea libre"><figcaption>Línea libre</figcaption></figure>
+<h2 id="cap-14-gestionar-una-línea">Gestionar una línea</h2>
+<p>Pulse una línea de la comanda para <strong>gestionarla</strong>:</p>
+<ul><li><strong>Duplicar</strong> la línea.</li><li><strong>Invitar</strong> el producto (queda a 0 €, marcado como invitación).</li><li><strong>Mover a otra comanda</strong> de la misma mesa.</li><li><strong>Eliminar línea</strong>.</li></ul>
+<h2 id="cap-14-varias-comandas-en-una-mesa">Varias comandas en una mesa</h2>
+<p>Con el <strong>+</strong> junto a las pestañas crea una <strong>Comanda 2</strong>, 3… (máximo 5). Puede <strong>renombrarlas</strong> para distinguirlas («Los de la derecha»).</p>
+<h2 id="cap-14-cancelar-la-comanda">Cancelar la comanda</h2>
+<p>El botón rojo <strong>Cancelar</strong> descarta la comanda entera; Tapapps le pregunta antes («¿Cancelar comanda con n líneas?»).</p>
+<h2 id="cap-14-ver-el-historial">Ver el historial</h2>
+<p>En <strong>Comandas</strong>, el icono del reloj abre las <strong>comandas pasadas</strong> (cerradas), con la opción de <strong>ver la cuenta e imprimir</strong> o <strong>ver el recibo digital</strong>.</p>
+<h2 id="cap-14-consejos">Consejos</h2>
+<ul><li>Confirme los borradores <strong>de una vez</strong> al terminar de tomar nota: cocina recibe el pedido completo.</li><li>Use <strong>Invitar</strong> en lugar de borrar la línea: así queda constancia en la caja.</li></ul>
+<h2 id="cap-14-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>El producto no se añade</td><td>Puede estar <strong>agotado</strong> (no disponible)</td></tr><tr><td>«Límite de 5 comandas por mesa alcanzado»</td><td>Cierre o pague una antes de crear otra</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-15">
+<h1 id="cap-15">Capítulo 15 · Confirmar los pedidos de los clientes</h1>
+<h2 id="cap-15-para-qué-sirve">Para qué sirve</h2>
+<p>Los clientes pueden pedir desde su móvil (Capítulo <a href="#cap-31">31</a>). Lo que piden queda como <strong>borrador</strong> hasta que <strong>un camarero lo confirma</strong>: así evita que se cuelen pedidos por error y mantiene el control de lo que entra a cocina.</p>
+<h2 id="cap-15-cómo-se-entera">Cómo se entera</h2>
+<p>Cuando un cliente envía su pedido, en la mesa aparece:</p>
+<ul><li>Un <strong>borde azul intenso</strong> y un icono de cesta (<em>Ha añadido productos</em>).</li><li>Un contador amarillo <strong>«1 sin confirmar»</strong> en la esquina de la tarjeta.</li><li>Una etiqueta de aviso en la parte superior («Mesa 11 Ha añadido productos»).</li></ul>
+<figure><img src="15_Confirmar_pedidos_de_clientes/imagenes/01-borrador-de-cliente.png" alt="Mesa con un borrador de cliente"><figcaption>Mesa con un borrador de cliente</figcaption></figure>
+<h2 id="cap-15-confirmarlo">Confirmarlo</h2>
+<ol><li>Pulse la mesa. En el panel verá la comanda con el aviso de pendientes.</li><li>Entre en la comanda (desde <strong>Carta</strong> o <strong>Comandas</strong>): los productos del cliente aparecen como <strong>BORRADORES</strong>, con la nota <em>«Pendiente de confirmación por el camarero»</em>.</li><li>Pulse <strong>Confirmar</strong> para enviarlos a cocina, o <strong>Descartar todo</strong> si no procede.</li></ol>
+<h2 id="cap-15-modo-de-confirmación">Modo de confirmación</h2>
+<p>En <strong>Perfil → Modo de alta de productos</strong> cada persona del equipo elige si sus productos se añaden <strong>Directo</strong> a la comanda o en modo <strong>Confirmación</strong> (como borrador pendiente). Los <strong>clientes siempre</strong> pasan por borrador.</p>
+<h2 id="cap-15-consejos">Consejos</h2>
+<ul><li>Atienda primero los avisos con más tiempo de espera: los ve en la cabecera y en el panel de <strong>Avisos de sala</strong> (Capítulo <a href="#cap-19">19</a>).</li><li>Si un cliente pide algo agotado, descarte el borrador y avísele.</li></ul>
+<h2 id="cap-15-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No veo los productos del cliente</td><td>Compruebe que está en la comanda correcta de esa mesa</td></tr><tr><td>El cliente dice que pidió y no llega a cocina</td><td>Falta que usted lo confirme</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-16">
+<h1 id="cap-16">Capítulo 16 · Trasladar una comanda a otra mesa</h1>
+<h2 id="cap-16-para-qué-sirve">Para qué sirve</h2>
+<p>Cuando unos clientes <strong>se cambian de mesa</strong> (por ejemplo, a la terraza), puede <strong>mover su comanda</strong> a la nueva mesa sin volver a apuntarlo todo.</p>
+<h2 id="cap-16-paso-a-paso">Paso a paso</h2>
+<ol><li>En <strong>Mesas</strong>, pulse la mesa de origen.</li><li>En el panel pulse <strong>Opciones de la comanda</strong>.</li><li>Elija <strong>Mover a otra mesa</strong>.</li></ol>
+<figure><img src="16_Trasladar_una_comanda/imagenes/01-opciones-de-la-comanda.png" alt="Opciones de la comanda"><figcaption>Opciones de la comanda</figcaption></figure>
+<ol><li>Indique <strong>qué se mueve</strong>: <strong>Toda la comanda</strong> o <strong>Solo algunas líneas</strong> (y marque cuáles; verá cuántas lleva y su importe).</li><li>Elija la <strong>mesa destino</strong> (cada una indica si está <strong>Libre</strong> u <strong>Ocupada</strong>).</li><li>Si lo desea, escriba el <strong>motivo</strong> («Se han cambiado a la terraza»).</li><li>Confirme.</li></ol>
+<h2 id="cap-16-si-la-mesa-destino-ya-tiene-comanda">Si la mesa destino ya tiene comanda</h2>
+<p>Tapapps pregunta: <em>«La mesa destino ya tiene una comanda abierta»</em> y le deja elegir entre <strong>fusionar en una sola cuenta</strong> o mantenerlas <strong>separadas</strong>.</p>
+<h2 id="cap-16-qué-se-conserva">Qué se conserva</h2>
+<p>Las líneas mantienen la hora en que se pidieron y su estado en cocina: lo que ya está en preparación <strong>no se repite</strong>.</p>
+<h2 id="cap-16-consejos">Consejos</h2>
+<ul><li>Traslade <strong>antes de cobrar</strong>: la cuenta saldrá ya en la mesa correcta.</li><li>Anote el motivo si es un cambio poco habitual.</li></ul>
+<h2 id="cap-16-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No aparece la mesa que busco</td><td>Solo se muestran mesas del establecimiento actual y abiertas o libres</td></tr><tr><td>Me equivoqué de mesa destino</td><td>Repita el traslado desde la mesa donde quedó la comanda</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-17">
+<h1 id="cap-17">Capítulo 17 · Pantalla de cocina</h1>
+<h2 id="cap-17-para-qué-sirve">Para qué sirve</h2>
+<p>La <strong>pantalla de cocina</strong> (KDS) recibe los pedidos en cuanto el camarero los confirma y permite al equipo de cocina y barra <strong>avisar de cada paso</strong>: empezar a preparar, dejar listo, entregar. Se abre desde <strong>Cocina</strong> en la barra de navegación.</p>
+<figure><img src="17_Pantalla_de_cocina/imagenes/01-cocina.png" alt="Pantalla de cocina"><figcaption>Pantalla de cocina</figcaption></figure>
+<h2 id="cap-17-las-tres-columnas">Las tres columnas</h2>
+<div class="tabla"><table><thead><tr><th>Columna</th><th>Significado</th></tr></thead><tbody><tr><td><strong>PENDIENTES</strong></td><td>Pedidos recién llegados, aún sin empezar</td></tr><tr><td><strong>EN PREPARACIÓN</strong></td><td>Pedidos que ya se están preparando</td></tr><tr><td><strong>LISTOS PARA SERVIR</strong></td><td>Pedidos terminados que esperan al camarero</td></tr></tbody></table></div>
+<p>Cada tarjeta indica la <strong>mesa</strong>, la <strong>comanda</strong>, el <strong>tiempo transcurrido</strong> (en rojo, para que no se olvide), los productos con su cantidad y, si procede, los <strong>modificadores</strong> elegidos.</p>
+<h2 id="cap-17-alerta-de-alérgenos">Alerta de alérgenos</h2>
+<p>Si un producto del pedido contiene alérgenos, la tarjeta muestra una franja roja <strong>«Alerta de alérgenos»</strong> con su lista. Es un aviso de seguridad: léalo antes de preparar.</p>
+<h2 id="cap-17-cambiar-el-estado">Cambiar el estado</h2>
+<p>El botón de cada tarjeta avanza el pedido al siguiente paso:</p>
+<ol><li><strong>En preparación</strong> (botón amarillo en Pendientes): empiezo a prepararlo.</li><li><strong>Listo</strong> (botón verde): ya está terminado.</li><li><strong>Entregado</strong> (botón azul): el camarero lo ha servido; la tarjeta desaparece.</li></ol>
+<p>Los cambios los ve el camarero al instante, en la comanda.</p>
+<h2 id="cap-17-filtrar-por-puesto">Filtrar por puesto</h2>
+<p>Arriba hay filtros: <strong>Todos</strong>, <strong>Cocina</strong>, <strong>Barra 1</strong>, <strong>Barra 2</strong>, <strong>Barra 3</strong>, <strong>Otros 1</strong>, <strong>Otros 2</strong>. Cada puesto ve solo los productos de su <strong>sección de preparación</strong> (la que se asignó al crear el producto; Capítulo 7). Así, la barra no ve lo que prepara la cocina.</p>
+<h2 id="cap-17-productos-agotados">Productos agotados</h2>
+<p>Cocina puede marcar un producto como <strong>no disponible</strong> para que deje de pedirse mientras no haya existencias.</p>
+<h2 id="cap-17-consejos">Consejos</h2>
+<ul><li>Deje esta pantalla en una <strong>tableta fija</strong> en cocina, con la pantalla siempre encendida.</li><li>Un tiempo en rojo muy alto es la señal de que un pedido se ha quedado atrás.</li></ul>
+<h2 id="cap-17-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No llegan pedidos</td><td>El camarero no los ha <strong>confirmado</strong> (siguen como borrador, Capítulo <a href="#cap-14">14</a>)</td></tr><tr><td>Un puesto no ve sus platos</td><td>El producto tiene otra <strong>sección de preparación</strong></td></tr><tr><td>Cocina bloqueada</td><td>La suscripción del establecimiento caducó (Capítulo <a href="#cap-11">11</a>)</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-18">
+<h1 id="cap-18">Capítulo 18 · Reservas</h1>
+<h2 id="cap-18-para-qué-sirve">Para qué sirve</h2>
+<p>Registre las reservas del local y véalas en <strong>Inicio</strong> junto al resto del día. Tapapps avisa cuando se acerca la hora.</p>
+<h2 id="cap-18-crear-una-reserva">Crear una reserva</h2>
+<ol><li>En <strong>Inicio</strong>, pulse <strong>Nueva reserva</strong> (arriba a la derecha de «Reservas de hoy»).</li><li>Complete el formulario:</li></ol>
+<div class="tabla"><table><thead><tr><th>Campo</th><th>Qué poner</th></tr></thead><tbody><tr><td><strong>Nombre del cliente</strong></td><td>Obligatorio</td></tr><tr><td><strong>Teléfono</strong></td><td>Obligatorio</td></tr><tr><td><strong>Nº de personas</strong></td><td>Obligatorio</td></tr><tr><td><strong>Fecha</strong> y <strong>Hora</strong></td><td>Obligatorios</td></tr><tr><td><strong>Mesa (opcional)</strong></td><td>Una mesa concreta o <em>Sin asignar</em></td></tr><tr><td><strong>Notas</strong></td><td>Observaciones y peticiones especiales</td></tr></tbody></table></div>
+<figure><img src="18_Reservas/imagenes/01-nueva-reserva.png" alt="Nueva reserva"><figcaption>Nueva reserva</figcaption></figure>
+<ol><li>Pulse <strong>Crear y confirmar</strong> (queda confirmada) o <strong>Crear reserva</strong> (queda pendiente).</li></ol>
+<h2 id="cap-18-ver-las-reservas">Ver las reservas</h2>
+<ul><li><strong>Reservas de hoy:</strong> línea de tiempo del día en Inicio. Si no hay, aparece <em>«No hay reservas para hoy»</em>.</li><li><strong>Ver próximas reservas:</strong> despliega las de los días siguientes.</li></ul>
+<h2 id="cap-18-editar-o-confirmar">Editar o confirmar</h2>
+<p>Abra la reserva para <strong>editarla</strong> o <strong>guardarla y confirmarla</strong>. Puede cambiar la mesa asignada, la hora o el número de personas.</p>
+<h2 id="cap-18-avisos">Avisos</h2>
+<p>Cuando una reserva está a punto de llegar, Tapapps muestra un <strong>aviso de reserva</strong> para que prepare la mesa.</p>
+<h2 id="cap-18-consejos">Consejos</h2>
+<ul><li>Asigne mesa <strong>solo si ya sabe cuál será</strong>; así la mesa se reserva en el plano.</li><li>Anote <strong>alérgenos y preferencias</strong> en las notas.</li></ul>
+<h2 id="cap-18-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>El botón «Crear» está desactivado</td><td>Faltan campos obligatorios</td></tr><tr><td>La mesa no aparece en la lista</td><td>Ya está ocupada a esa hora</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-19">
+<h1 id="cap-19">Capítulo 19 · Alertas de la sala</h1>
+<h2 id="cap-19-para-qué-sirve">Para qué sirve</h2>
+<p>Los clientes pueden <strong>llamar al camarero</strong>, <strong>pedir la cuenta</strong> o <strong>añadir productos</strong> desde el móvil. Tapapps convierte cada una de estas acciones en un <strong>aviso de sala</strong> para que nadie se quede esperando.</p>
+<h2 id="cap-19-cómo-se-ven">Cómo se ven</h2>
+<ul><li><strong>En la parte superior</strong> de cada pantalla: etiquetas de colores («Mesa 3 Ha llamado al camarero»). Las amarillas, de llamada, tienen una ✕ para descartarlas.</li><li><strong>En el plano de mesas:</strong> un borde de color y un icono en la esquina de la mesa.</li><li><strong>El botón rojo con campana</strong> (abajo a la derecha en Mesas) muestra cuántos avisos hay pendientes.</li></ul>
+<div class="tabla"><table><thead><tr><th>Aviso</th><th>Color</th><th>Significado</th></tr></thead><tbody><tr><td><strong>Llama al camarero</strong></td><td>Amarillo</td><td>El cliente solicita atención</td></tr><tr><td><strong>Pide la cuenta</strong></td><td>Rojo</td><td>El cliente quiere pagar</td></tr><tr><td><strong>Ha añadido productos</strong></td><td>Azul</td><td>Hay un borrador de cliente por confirmar</td></tr></tbody></table></div>
+<h2 id="cap-19-el-panel-avisos-de-sala">El panel «Avisos de sala»</h2>
+<p>Pulse la campana para abrir la lista completa, con el tiempo que llevan esperando y, para los pedidos, las líneas y el importe.</p>
+<figure><img src="19_Alertas_de_la_sala/imagenes/01-avisos-de-sala.png" alt="Avisos de sala"><figcaption>Avisos de sala</figcaption></figure>
+<div class="tabla"><table><thead><tr><th>Botón</th><th>Qué hace</th></tr></thead><tbody><tr><td><strong>Atendida</strong></td><td>Marca el aviso como atendido</td></tr><tr><td><strong>Descartar</strong></td><td>Lo elimina sin atender</td></tr><tr><td><strong>Atender todas</strong></td><td>Cierra todos los pendientes</td></tr></tbody></table></div>
+<p>Los avisos se cierran solos cuando se confirman los borradores o se cierra la mesa. Si el mismo cliente insiste, el aviso indica <strong>«Ha insistido n veces»</strong>.</p>
+<h2 id="cap-19-configurar-los-avisos">Configurar los avisos</h2>
+<p>En <strong>Cuenta → Configuración → Avisos de sala</strong> (Capítulo <a href="#cap-10">10</a>) decide qué avisos se generan, si suena un <strong>aviso sonoro</strong>, a partir de cuántos minutos se <strong>destaca</strong> un aviso sin atender (por defecto, 5), la franja de <strong>silencio sonoro</strong> y si se <strong>avisa al encargado</strong> al escalar.</p>
+<figure><img src="19_Alertas_de_la_sala/imagenes/02-configuracion-avisos.png" alt="Configuración de los avisos"><figcaption>Configuración de los avisos</figcaption></figure>
+<h2 id="cap-19-consejos">Consejos</h2>
+<ul><li>Atienda primero lo que lleva más tiempo esperando.</li><li>Si algo no es urgente, <strong>descártelo</strong> para mantener limpia la lista.</li></ul>
+<h2 id="cap-19-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No veo avisos de un tipo</td><td>Está desactivado en la configuración</td></tr><tr><td>El aviso no se va</td><td>Márquelo como <strong>Atendida</strong></td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-20">
+<h1 id="cap-20">Capítulo 20 · Pedir y mostrar la cuenta</h1>
+<h2 id="cap-20-para-qué-sirve">Para qué sirve</h2>
+<p>Cuando los clientes terminan, usted les <strong>muestra la cuenta</strong>: el desglose de lo consumido, el IVA y el total. Puede enseñársela en la tableta, imprimirla o mostrarla en la <strong>pantalla de cliente</strong>.</p>
+<h2 id="cap-20-abrir-la-cuenta">Abrir la cuenta</h2>
+<ol><li>Seleccione la mesa (en <strong>Mesas</strong> o <strong>Comandas</strong>).</li><li>En el panel de la comanda pulse <strong>Cuenta</strong>.</li></ol>
+<p>Se abre el <strong>Resumen de cuenta</strong>:</p>
+<figure><img src="20_Pedir_y_mostrar_la_cuenta/imagenes/01-cuenta.png" alt="Resumen de cuenta"><figcaption>Resumen de cuenta</figcaption></figure>
+<ul><li><strong>Líneas</strong> con cantidad, precio unitario e importe.</li><li><strong>Base imponible e IVA</strong> desglosados por tipo (10 %, 21 %…).</li><li><strong>Total</strong> de la cuenta.</li></ul>
+<blockquote>Los tres botones del pie son <strong>Imprimir</strong>, <strong>Dividir</strong> y <strong>Pagar</strong>.</blockquote>
+<h2 id="cap-20-mostrarla-en-la-pantalla-de-cliente">Mostrarla en la pantalla de cliente</h2>
+<p>Si tiene la <strong>pantalla de cliente</strong> abierta en un segundo monitor (Capítulo <a href="#cap-25">25</a>), la cuenta <strong>aparece sola</strong> en cuanto la abre: líneas, IVA incluido y un total grande. Los clientes la revisan de cara y usted no tiene que girar la tableta.</p>
+<figure><img src="20_Pedir_y_mostrar_la_cuenta/imagenes/02-pantalla-cliente.png" alt="La cuenta en la pantalla de cliente"><figcaption>La cuenta en la pantalla de cliente</figcaption></figure>
+<p>Al cerrar la cuenta, la pantalla vuelve a las ofertas.</p>
+<h2 id="cap-20-imprimir-el-ticket">Imprimir el ticket</h2>
+<p>Pulse <strong>Imprimir</strong>. Se abre el cuadro de impresión del navegador con el ticket: incluye la <strong>cabecera y el pie</strong> que configuró en el establecimiento (Capítulo <a href="#cap-10">10</a>).</p>
+<h2 id="cap-20-cuando-lo-pide-el-cliente">Cuando lo pide el cliente</h2>
+<p>Si el cliente pide la cuenta desde el móvil, verá el aviso rojo <strong>«Pide la cuenta»</strong> en la mesa (Capítulo <a href="#cap-19">19</a>). Abra la cuenta como se explica arriba.</p>
+<h2 id="cap-20-consejos">Consejos</h2>
+<ul><li>Antes de cobrar, <strong>revise las líneas</strong> con el cliente: es el momento de corregir una cantidad.</li><li>Si hay una invitación, aparecerá a 0 €.</li></ul>
+<h2 id="cap-20-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>La pantalla de cliente no muestra la cuenta</td><td>Ábrala desde el menú de usuario <strong>antes</strong> (Capítulo <a href="#cap-25">25</a>) y use el mismo navegador</td></tr><tr><td>Falta un producto en la cuenta</td><td>Aún está como borrador: confírmelo (Capítulo <a href="#cap-14">14</a>)</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-21">
+<h1 id="cap-21">Capítulo 21 · Cobrar</h1>
+<h2 id="cap-21-para-qué-sirve">Para qué sirve</h2>
+<p>Registrar el pago de una mesa: <strong>efectivo o tarjeta</strong>, con <strong>propina</strong> si la hay, y <strong>dividir la cuenta</strong> entre varias personas. Al cobrar todo, la mesa se cierra.</p>
+<h2 id="cap-21-cobrar-una-cuenta">Cobrar una cuenta</h2>
+<ol><li>Abra la cuenta (Capítulo <a href="#cap-20">20</a>) y pulse <strong>Pagar</strong>.</li><li>Elija el <strong>método de pago</strong>: <strong>Efectivo</strong> o <strong>Tarjeta</strong>.</li><li>Compruebe el <strong>importe</strong> (aparece el total por defecto).</li><li>Si procede, escriba la <strong>propina</strong> (opcional).</li><li>Pulse <strong>Pagar</strong>.</li></ol>
+<figure><img src="21_Cobrar/imagenes/02-cobrar.png" alt="Cobrar"><figcaption>Cobrar</figcaption></figure>
+<p>Tapapps muestra <strong>«Pago registrado»</strong>. Si pagó en efectivo con un importe mayor, verá el <strong>cambio</strong> a devolver.</p>
+<figure><img src="21_Cobrar/imagenes/03-pago-registrado.png" alt="Pago registrado"><figcaption>Pago registrado</figcaption></figure>
+<p>Con la cuenta completa pagada aparece <strong>«Mesa cerrada automáticamente»</strong>, el <strong>código de recibo</strong> de 6 dígitos y los botones <strong>Imprimir</strong> y <strong>Ver recibo</strong> (Capítulo <a href="#cap-22">22</a>).</p>
+<h2 id="cap-21-dividir-la-cuenta">Dividir la cuenta</h2>
+<p>Antes de pagar, pulse <strong>Dividir</strong> e indique entre cuántos <strong>comensales</strong> se reparte: Tapapps le muestra lo que corresponde <strong>por persona</strong> y lo propone como importe.</p>
+<figure><img src="21_Cobrar/imagenes/01-dividir.png" alt="Dividir la cuenta"><figcaption>Dividir la cuenta</figcaption></figure>
+<p>Registre cada pago por separado. Mientras quede importe, el resumen indica <strong>«Pendiente»</strong> y la mesa sigue abierta.</p>
+<h2 id="cap-21-pagos-parciales">Pagos parciales</h2>
+<p>Puede cobrar <strong>menos del total</strong>: el pago se registra y la cuenta muestra lo que <strong>falta</strong>. La mesa se cierra cuando se completa.</p>
+<h2 id="cap-21-qué-pasa-en-la-caja">Qué pasa en la caja</h2>
+<p>Cada cobro se anota en la <strong>caja abierta</strong> en ese momento, separando <strong>efectivo</strong> y <strong>tarjeta</strong> y las propinas (Capítulo <a href="#cap-23">23</a>). Si no hay ninguna caja abierta, ábrala antes de empezar a cobrar.</p>
+<h2 id="cap-21-consejos">Consejos</h2>
+<ul><li>Pregunte <strong>cómo paga</strong> antes de abrir el cobro: evita errores de método.</li><li>En dividir, <strong>redondee</strong> la última parte para no dejar céntimos pendientes.</li></ul>
+<h2 id="cap-21-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>«Introduce un importe válido»</td><td>El importe debe ser mayor que 0</td></tr><tr><td>No puedo pagar</td><td>La suscripción puede estar caducada (Capítulo <a href="#cap-11">11</a>)</td></tr><tr><td>Cobré mal</td><td>Consulte al propietario: el cierre de caja registra las diferencias</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-22">
+<h1 id="cap-22">Capítulo 22 · Recibo digital</h1>
+<h2 id="cap-22-para-qué-sirve">Para qué sirve</h2>
+<p>Al cerrar una mesa Tapapps genera un <strong>recibo digital</strong> que el cliente puede <strong>descargar en su móvil</strong>, sin papel. Se identifica con un <strong>código de 6 dígitos</strong> y un enlace público.</p>
+<h2 id="cap-22-qué-contiene">Qué contiene</h2>
+<p>Fecha, mesa, camarero, <strong>artículos</strong>, subtotal, <strong>IVA por tipo</strong>, propina, total y método de pago, con el nombre del establecimiento.</p>
+<h2 id="cap-22-cómo-llega-al-cliente">Cómo llega al cliente</h2>
+<p><strong>Opción 1 · QR en la pantalla de cliente.</strong> Si usa el segundo monitor (Capítulo <a href="#cap-25">25</a>), al cobrar aparece un <strong>QR grande</strong> con el texto <em>«Descargue su recibo — Escanee el código con la cámara de su móvil»</em>. El cliente lo escanea y se abre su recibo. El QR se mantiene <strong>un minuto</strong>.</p>
+<figure><img src="22_Recibo_digital/imagenes/03-qr-en-pantalla.png" alt="QR del recibo en la pantalla de cliente"><figcaption>QR del recibo en la pantalla de cliente</figcaption></figure>
+<p><strong>Opción 2 · Código.</strong> Tras el cobro, la ventana <strong>«Pago registrado»</strong> muestra el <strong>código de recibo</strong>. Puede dictárselo al cliente.</p>
+<figure><img src="22_Recibo_digital/imagenes/01-codigo-recibo.png" alt="Código de recibo tras cobrar"><figcaption>Código de recibo tras cobrar</figcaption></figure>
+<p><strong>Opción 3 · Compartir.</strong> Pulse <strong>Ver recibo</strong> y use <strong>Compartir recibo</strong> para enviar el enlace.</p>
+<h2 id="cap-22-buscar-un-recibo">Buscar un recibo</h2>
+<p>En <strong>Inicio</strong>, pulse <strong>Descargar recibo</strong>, escriba los <strong>6 dígitos</strong> y pulse <strong>Buscar recibo</strong>.</p>
+<figure><img src="22_Recibo_digital/imagenes/02-buscar-recibo.png" alt="Buscar recibo"><figcaption>Buscar recibo</figcaption></figure>
+<p>También puede abrir el recibo de una comanda pasada desde el <strong>historial</strong> de Comandas (<strong>Ver recibo digital</strong>).</p>
+<h2 id="cap-22-caducidad">Caducidad</h2>
+<p>Los recibos tienen una duración limitada. Pasado el plazo, el enlace muestra <strong>«Este recibo ha expirado»</strong>. Si el código no existe: <strong>«Recibo no encontrado»</strong>.</p>
+<h2 id="cap-22-consejos">Consejos</h2>
+<ul><li>Pida al cliente que lo <strong>descargue antes de irse</strong>.</li><li>Si pierde el código, búsquelo en el historial de la comanda.</li></ul>
+<h2 id="cap-22-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>El QR no aparece en la pantalla</td><td>La cuenta no cerró la mesa, o la pantalla no está abierta en el mismo navegador</td></tr><tr><td>«Recibo no encontrado»</td><td>Compruebe los 6 dígitos</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-23">
+<h1 id="cap-23">Capítulo 23 · Cierre de caja e informes</h1>
+<h2 id="cap-23-para-qué-sirve">Para qué sirve</h2>
+<p>La <strong>caja</strong> registra el efectivo de cada turno: con cuánto empieza, qué entra y sale, cuánto debería haber y cuánto hay realmente al cerrar. Si falta o sobra dinero, Tapapps lo deja anotado.</p>
+<blockquote><strong>Quién puede qué:</strong> propietario, encargado y camarero <strong>abren la caja y registran movimientos</strong>; <strong>cerrarla</strong> y <strong>exportar</strong> es de propietario y encargado.</blockquote>
+<h2 id="cap-23-abrir-la-caja">Abrir la caja</h2>
+<ol><li>En <strong>Inicio</strong>, en la tarjeta <strong>Caja</strong> («No hay ninguna caja abierta») pulse <strong>Abrir caja</strong>.</li><li>Indique el <strong>Fondo inicial</strong>: el dinero con el que arranca el cajón.</li><li>Añada una nota si quiere y confirme.</li></ol>
+<h2 id="cap-23-durante-el-turno">Durante el turno</h2>
+<p>Despliegue la tarjeta Caja:</p>
+<figure><img src="23_Cierre_de_caja_e_informes/imagenes/01-caja.png" alt="Caja abierta"><figcaption>Caja abierta</figcaption></figure>
+<div class="tabla"><table><thead><tr><th>Dato</th><th>Qué es</th></tr></thead><tbody><tr><td><strong>Fondo inicial</strong></td><td>Con lo que se abrió</td></tr><tr><td><strong>Efectivo / Tarjeta</strong></td><td>Lo cobrado en el turno por cada método</td></tr><tr><td><strong>Efectivo teórico</strong></td><td>Lo que debería haber en el cajón</td></tr></tbody></table></div>
+<p>Registre cada <strong>Entrada</strong> o <strong>Salida</strong> de efectivo que no sea una venta (cambio, un pago a un proveedor, la compra del pan…) indicando importe y <strong>concepto</strong>. Si una salida dejara la caja en negativo, Tapapps se lo advierte.</p>
+<blockquote>La tarjeta <strong>no entra en el arqueo</strong>: ese dinero no está en el cajón.</blockquote>
+<h2 id="cap-23-cerrar-la-caja">Cerrar la caja</h2>
+<ol><li>Pulse <strong>Cerrar caja</strong> (botón rojo).</li><li>Cuente el efectivo y escriba el <strong>Efectivo contado</strong>, el <strong>dinero retirado</strong> y el <strong>fondo para el turno siguiente</strong>.</li><li>Si hay <strong>diferencia</strong> (<em>Falta dinero</em> / <em>Sobra dinero</em>), elija el <strong>motivo</strong>: error al dar cambio, propina en el cajón, cobro no registrado, salida no anotada u otro. Es obligatorio para poder cerrar.</li><li>Confirme. <strong>El cierre no se puede deshacer.</strong></li></ol>
+<p>Si quedan mesas abiertas sin cobrar, Tapapps avisa de que <strong>pasarán a la caja siguiente</strong>.</p>
+<h2 id="cap-23-histórico-de-cajas">Histórico de cajas</h2>
+<p><strong>Mis Establecimientos →</strong> su local <strong>→ Cajas</strong> lista todas las cajas con fecha, responsable, importes y la <strong>diferencia</strong> de cada cierre. Puede filtrar por <strong>Solo con descuadre</strong> y <strong>Exportar CSV</strong>.</p>
+<figure><img src="23_Cierre_de_caja_e_informes/imagenes/02-historico.png" alt="Histórico de cajas"><figcaption>Histórico de cajas</figcaption></figure>
+<h2 id="cap-23-consejos">Consejos</h2>
+<ul><li><strong>Abra la caja al empezar</strong> y ciérrela al terminar el turno.</li><li>Anote <strong>todas</strong> las salidas de efectivo: así el descuadre es real.</li></ul>
+<h2 id="cap-23-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No me deja cobrar sin caja</td><td>Abra la caja desde Inicio</td></tr><tr><td>Me equivoqué al cerrar</td><td>No se deshace: anote el motivo de la diferencia</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-24">
+<h1 id="cap-24">Capítulo 24 · Crear ofertas</h1>
+<h2 id="cap-24-para-qué-sirve">Para qué sirve</h2>
+<p>Una <strong>oferta</strong> es un producto —o una <strong>combinación de productos</strong>— con un precio propio, por ejemplo <em>«Caña + tapa»</em>. Las ofertas <strong>activas</strong> se muestran en la <strong>pantalla de cliente</strong> (Capítulo <a href="#cap-25">25</a>) y rotan sola.</p>
+<h2 id="cap-24-dónde-se-gestionan">Dónde se gestionan</h2>
+<p>En <strong>Carta</strong>, arriba, el panel <strong>Ofertas</strong> (solo propietario y encargado). Indica cuántas hay y ofrece:</p>
+<ul><li><strong>Nueva oferta</strong></li><li><strong>Abrir pantalla de cliente</strong></li><li><strong>Cambiar de oferta cada _ segundos</strong> (entre 3 y 120; por defecto 8). Con <strong>una sola</strong> oferta activa, se queda fija.</li></ul>
+<h2 id="cap-24-crear-una-oferta">Crear una oferta</h2>
+<ol><li>Pulse <strong>Nueva oferta</strong>.</li><li>Escriba el <strong>Nombre</strong> (por ejemplo, «Caña + tapa») y, si quiere, una <strong>Descripción</strong>.</li><li>En <strong>Productos incluidos</strong> marque uno o varios productos de la carta.</li><li>Indique el <strong>Precio de la oferta</strong>. Tapapps muestra el <strong>Precio normal</strong> (la suma de sus productos) y el <strong>ahorro</strong>.</li><li>Pulse <strong>Guardar</strong>.</li></ol>
+<figure><img src="24_Crear_ofertas/imagenes/01-formulario.png" alt="Formulario de oferta"><figcaption>Formulario de oferta</figcaption></figure>
+<h2 id="cap-24-activar-desactivar-editar-y-borrar">Activar, desactivar, editar y borrar</h2>
+<p>Cada oferta tiene tres botones:</p>
+<div class="tabla"><table><thead><tr><th>Botón</th><th>Qué hace</th></tr></thead><tbody><tr><td>👁 <strong>Ojo</strong></td><td>Activa o desactiva la oferta (la desactivada no se muestra)</td></tr><tr><td>✏ <strong>Lápiz</strong></td><td>Edita nombre, productos o precio</td></tr><tr><td>🗑 <strong>Papelera</strong></td><td>La elimina (pide confirmación)</td></tr></tbody></table></div>
+<h2 id="cap-24-productos-agotados">Productos agotados</h2>
+<p>Si algún producto de la oferta está <strong>agotado</strong> o ya no existe, la oferta se marca <strong>«Producto agotado: no se muestra»</strong> y desaparece de la pantalla de cliente hasta que vuelva a estar disponible. No hay que tocar nada.</p>
+<h2 id="cap-24-consejos">Consejos</h2>
+<ul><li>Haga que el precio de oferta sea <strong>menor que el normal</strong>: si no, no aparecerá ahorro.</li><li>Con <strong>tres o cuatro ofertas</strong> la pantalla es dinámica sin cansar. Más de seis, y cada una se ve poco rato.</li><li>Use un <strong>producto con foto</strong> en primer lugar: la pantalla muestra la imagen del primero que la tenga.</li></ul>
+<h2 id="cap-24-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No puedo guardar</td><td>Falta nombre, algún producto o un precio mayor que 0</td></tr><tr><td>La oferta no aparece en la pantalla</td><td>Está desactivada, tiene un producto agotado o la pantalla de cliente no está abierta</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-25">
+<h1 id="cap-25">Capítulo 25 · La pantalla de cliente</h1>
+<h2 id="cap-25-para-qué-sirve">Para qué sirve</h2>
+<p>La <strong>pantalla de cliente</strong> es una ventana de Tapapps pensada para un <strong>segundo monitor de cara al público</strong>. Muestra:</p>
+<ol><li><strong>Ofertas</strong> que rotan cada pocos segundos (o una fija).</li><li><strong>La cuenta</strong> cuando usted la abre.</li><li><strong>Un QR grande</strong> para descargar el recibo, al cobrar.</li></ol>
+<h2 id="cap-25-antes-de-empezar">Antes de empezar</h2>
+<ul><li>Un <strong>segundo monitor</strong> conectado al ordenador o la tableta del mostrador.</li><li>Haber creado alguna <strong>oferta</strong> (Capítulo <a href="#cap-24">24</a>), si quiere mostrarlas.</li><li>Usar <strong>el mismo navegador</strong> para la ventana del personal y la de cliente: se comunican entre sí y no necesitan internet adicional.</li></ul>
+<h2 id="cap-25-abrir-la-pantalla">Abrir la pantalla</h2>
+<ol><li>Menú de usuario → <strong>Pantalla de cliente</strong> (o el botón <strong>Abrir pantalla de cliente</strong> del panel de Ofertas).</li><li>Se abre una ventana nueva. Si su navegador se lo permite, la coloca en el segundo monitor; si no, <strong>arrástrela</strong> hasta él.</li><li><strong>Doble clic</strong> sobre la ventana, o el botón de la esquina superior derecha, para pasar a <strong>pantalla completa</strong>.</li></ol>
+<blockquote>Es posible que el navegador bloquee la ventana emergente la primera vez: permítala para Tapapps.</blockquote>
+<h2 id="cap-25-qué-se-ve">Qué se ve</h2>
+<h3 id="cap-25-ofertas">Ofertas</h3>
+<figure><img src="25_La_pantalla_de_cliente/imagenes/01-oferta.png" alt="Oferta"><figcaption>Oferta</figcaption></figure>
+<p>Nombre, productos incluidos, <strong>precio grande</strong>, precio normal tachado y el <strong>ahorro</strong>. Si hay varias, cambian cada <em>x</em> segundos (los puntos de abajo indican cuántas hay); con una sola, se queda fija.</p>
+<figure><img src="25_La_pantalla_de_cliente/imagenes/02-oferta-siguiente.png" alt="Siguiente oferta"><figcaption>Siguiente oferta</figcaption></figure>
+<p>Sin ofertas activas, la pantalla muestra un saludo de bienvenida con el nombre del local.</p>
+<h3 id="cap-25-la-cuenta">La cuenta</h3>
+<p>Cuando abre la cuenta de una mesa, la pantalla la muestra a pantalla completa:</p>
+<figure><img src="25_La_pantalla_de_cliente/imagenes/03-cuenta.png" alt="Cuenta"><figcaption>Cuenta</figcaption></figure>
+<p>Al cerrar la cuenta vuelve a las ofertas.</p>
+<h3 id="cap-25-el-qr-del-recibo">El QR del recibo</h3>
+<p>Tras cobrar y cerrar la mesa aparece el <strong>QR</strong>. El cliente lo escanea con la cámara y se abre su recibo (Capítulo <a href="#cap-22">22</a>). El QR se queda <strong>un minuto</strong> y vuelve a las ofertas, o se sustituye si abre otra cuenta.</p>
+<figure><img src="25_La_pantalla_de_cliente/imagenes/04-recibo.png" alt="QR del recibo"><figcaption>QR del recibo</figcaption></figure>
+<h2 id="cap-25-la-pantalla-se-mantiene-al-día">La pantalla se mantiene al día</h2>
+<p>No necesita recargarla. Los cambios en las ofertas se reflejan <strong>en el momento</strong>; el resto se actualiza al abrir la pantalla y cada minuto.</p>
+<h2 id="cap-25-consejos">Consejos</h2>
+<ul><li>Active <strong>pantalla completa</strong> y oculte el cursor para un aspecto limpio.</li><li>Pruebe antes de abrir: con la demostración (Capítulo 4) puede ensayar sin molestar a nadie.</li></ul>
+<h2 id="cap-25-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>La pantalla está en blanco o con la bienvenida</td><td>No hay ofertas activas, o abrió la pantalla en otro navegador distinto</td></tr><tr><td>No aparece la cuenta ni el QR</td><td>La ventana del personal y la de cliente deben ser del <strong>mismo navegador</strong></td></tr><tr><td>Un cliente no puede escanear el QR</td><td>Acérquelo al mostrador o pase la pantalla a un monitor más grande</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-26">
+<h1 id="cap-26">Capítulo 26 · Estadísticas</h1>
+<h2 id="cap-26-para-qué-sirve">Para qué sirve</h2>
+<p>Conocer cómo va el negocio: <strong>ventas de hoy y de ayer</strong>, su <strong>tendencia</strong> y la <strong>actividad</strong> del equipo y de los clientes. Solo para propietario y encargado.</p>
+<h2 id="cap-26-dónde-están">Dónde están</h2>
+<p><strong>Mis Establecimientos →</strong> su local <strong>→ Estadísticas de Negocio</strong>.</p>
+<figure><img src="26_Estadisticas/imagenes/01-resumen.png" alt="Resumen de estadísticas"><figcaption>Resumen de estadísticas</figcaption></figure>
+<h2 id="cap-26-ventas">Ventas</h2>
+<div class="tabla"><table><thead><tr><th>Bloque</th><th>Qué muestra</th></tr></thead><tbody><tr><td><strong>Hoy / Ayer</strong></td><td>Importe vendido y comparación</td></tr><tr><td><strong>Tendencia 10 días</strong></td><td>Evolución, con el total de los últimos 10 días y de los 10 anteriores</td></tr></tbody></table></div>
+<p>Si todavía no hay ventas, verá <em>«Empieza a registrar ventas para ver tu evolución»</em>.</p>
+<h2 id="cap-26-actividad">Actividad</h2>
+<p>Elija el período: <strong>Últimos 7, 30 o 90 días</strong>. Hay tres vistas:</p>
+<ul><li><strong>Acceso por usuario:</strong> accesos totales, usuarios únicos y media por usuario, por rol (propietario, gerente, camarero, cliente) y su tendencia diaria.</li><li><strong>Actividad horaria:</strong> mapa de calor semanal y <strong>horas y días más activos</strong>.</li></ul>
+<figure><img src="26_Estadisticas/imagenes/02-actividad.png" alt="Actividad horaria"><figcaption>Actividad horaria</figcaption></figure>
+<ul><li><strong>Eventos:</strong> tabla por tipo (producto añadido, comanda cerrada, QR escaneado, mesa abierta o cerrada, pago completado…) con total, media por día y hora pico.</li></ul>
+<figure><img src="26_Estadisticas/imagenes/03-eventos.png" alt="Eventos"><figcaption>Eventos</figcaption></figure>
+<h2 id="cap-26-exportar">Exportar</h2>
+<p>El botón <strong>Exportar CSV</strong> descarga los datos del período para trabajarlos en una hoja de cálculo.</p>
+<h2 id="cap-26-consejos">Consejos</h2>
+<ul><li>Use <strong>Actividad horaria</strong> para decidir <strong>cuánto personal</strong> poner a cada hora.</li><li>Compare <strong>30 días</strong> con <strong>90</strong> para ver tendencias, no picos.</li></ul>
+<h2 id="cap-26-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>«Sin datos en el período seleccionado»</td><td>No hay actividad registrada: amplíe el período</td></tr><tr><td>Las cifras están a 0</td><td>El establecimiento es nuevo o de demostración</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-27">
+<h1 id="cap-27">Capítulo 27 · Descarga de datos mensuales</h1>
+<h2 id="cap-27-para-qué-sirve">Para qué sirve</h2>
+<p>Cada mes Tapapps prepara un <strong>paquete con los datos de su establecimiento del mes anterior</strong> (formato CSV, dentro de un ZIP) para que se lo quede. Solo propietario y encargado.</p>
+<h2 id="cap-27-dónde-está">Dónde está</h2>
+<p><strong>Mis Establecimientos →</strong> su local <strong>→ Datos y exportaciones</strong>.</p>
+<figure><img src="27_Descarga_de_datos_mensuales/imagenes/01-exportaciones.png" alt="Datos y exportaciones"><figcaption>Datos y exportaciones</figcaption></figure>
+<p>Cada fila es un <strong>mes</strong> (por ejemplo, 2026-02) con su tamaño y cuánto tiempo queda antes de que se elimine.</p>
+<h2 id="cap-27-descargar">Descargar</h2>
+<p>Pulse <strong>Descargar</strong> en el mes que quiera. Se guarda en su dispositivo.</p>
+<h2 id="cap-27-cuánto-tiempo-se-conservan">Cuánto tiempo se conservan</h2>
+<p>Los paquetes están disponibles <strong>60 días</strong>. Tapapps le avisa con <em>«Tienes datos que se eliminarán pronto. Descárgalos antes de que expiren»</em> y marca cada paquete: <strong>«Se elimina en n días»</strong>, <strong>«Expira pronto»</strong>, <strong>«Expira hoy»</strong>.</p>
+<h2 id="cap-27-eliminar-un-paquete">Eliminar un paquete</h2>
+<p>La papelera borra el paquete. Tapapps pide confirmación: <em>«Esta acción es irreversible. Asegúrate de haber descargado los datos antes de continuar.»</em></p>
+<h2 id="cap-27-cuándo-aparecen">Cuándo aparecen</h2>
+<p>Los datos del mes anterior estarán disponibles <strong>el primer día de cada mes</strong>. Hasta entonces verá <em>«No hay datos disponibles para descarga en este momento»</em>.</p>
+<h2 id="cap-27-consejos">Consejos</h2>
+<ul><li>Descargue el paquete <strong>en los primeros días del mes</strong> y guárdelo con sus documentos contables.</li><li>Use <strong>Exportar CSV</strong> en Cajas o Estadísticas para informes de un período concreto (Capítulos <a href="#cap-23">23</a> y <a href="#cap-26">26</a>).</li></ul>
+<h2 id="cap-27-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No aparece el mes</td><td>Aún no se ha generado, o ya pasaron 60 días</td></tr><tr><td>La descarga falla</td><td>Inténtelo de nuevo; si persiste, recargue la página</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-28">
+<h1 id="cap-28">Capítulo 28 · Lo que viene</h1>
+<p>Este capítulo recoge funciones <strong>anunciadas pero todavía no disponibles</strong> en Tapapps. Se incluyen para que sepa qué esperar y para evitar buscarlas en vano. Se actualizará con cada novedad.</p>
+<div class="tabla"><table><thead><tr><th>Función</th><th>Qué será</th><th>Estado</th></tr></thead><tbody><tr><td><strong>Buzón de sugerencias</strong></td><td>Enviar ideas y comentarios al equipo de Tapapps desde la propia aplicación</td><td>En diseño</td></tr><tr><td><strong>Consejos operativos diarios</strong></td><td>Un consejo breve cada día para mejorar el servicio</td><td>En diseño</td></tr><tr><td><strong>Facturación electrónica obligatoria</strong></td><td>Integración con <strong>Verifactu</strong> (territorio común), <strong>TicketBAI</strong> (Álava, Bizkaia y Gipuzkoa) y <strong>NaTicket</strong> (Navarra)</td><td>En diseño; obligatoria por ley en España, según territorio y fecha</td></tr><tr><td><strong>Biblioteca compartida de imágenes de producto</strong></td><td>Reutilizar fotos de productos entre establecimientos</td><td>En diseño</td></tr><tr><td><strong>App móvil Tapapps Connect</strong> (Android e iOS)</td><td>Aplicación nativa para clientes</td><td>En desarrollo (Capítulo <a href="#cap-34">34</a>)</td></tr></tbody></table></div>
+<h2 id="cap-28-importante-sobre-la-facturación-fiscal">Importante sobre la facturación fiscal</h2>
+<p>El cumplimiento de la normativa fiscal depende del <strong>domicilio fiscal del establecimiento</strong>. Tapapps está preparándose para ofrecer el módulo que corresponda a cada territorio; mientras tanto, <strong>consulte con su asesor</strong> qué obligaciones tiene y desde cuándo.</p>
+</section>
+<section class="capitulo" id="cap-29">
+<h1 id="cap-29">Capítulo 29 · Entrar como cliente</h1>
+<h2 id="cap-29-para-qué-sirve">Para qué sirve</h2>
+<p>Como cliente de un local con Tapapps puede <strong>ver la carta, pedir desde su móvil, llamar al camarero, pedir la cuenta y descargar su recibo</strong>, sin descargar ninguna aplicación. Esta es la cara azul de Tapapps: <strong>Tapapps Connect</strong>.</p>
+<h2 id="cap-29-tres-formas-de-entrar">Tres formas de entrar</h2>
+<h3 id="cap-29-1-escanear-el-qr-la-más-rápida">1 · Escanear el QR (la más rápida)</h3>
+<ol><li>Escanee con la cámara de su móvil el <strong>QR</strong> que le muestre el local (en la mesa, en la entrada o en una pantalla).</li><li>Se abre Tapapps Connect y entra <strong>como invitado</strong>: sin registrarse.</li></ol>
+<h3 id="cap-29-2-con-el-código-de-su-mesa">2 · Con el código de su mesa</h3>
+<p>Cuando el camarero abre su mesa le da un <strong>código de 4 dígitos</strong>.</p>
+<ol><li>Abra Tapapps y pulse <strong>Acceder como invitado</strong>.</li><li>En la pantalla de inicio pulse <strong>Introducir código</strong>.</li><li>Escriba los <strong>4 dígitos</strong> (o los <strong>5 dígitos</strong> del código de acceso al establecimiento) y pulse <strong>Acceder</strong>.</li></ol>
+<figure><img src="29_Entrar_como_cliente/imagenes/01-inicio-invitado.png" alt="Inicio como invitado"><figcaption>Inicio como invitado</figcaption></figure>
+<figure><img src="29_Entrar_como_cliente/imagenes/02-codigo.png" alt="Introducir el código"><figcaption>Introducir el código</figcaption></figure>
+<p>Quedará <strong>vinculado a su mesa</strong>: verá su nombre arriba y podrá pedir.</p>
+<h3 id="cap-29-3-con-cuenta-de-cliente">3 · Con cuenta de cliente</h3>
+<p>Si prefiere guardar sus preferencias (alérgenos, idioma), puede <strong>registrarse</strong> como cliente desde <strong>¿No tienes cuenta? Registrarse</strong> y entrar con su correo.</p>
+<h2 id="cap-29-el-inicio-del-cliente">El inicio del cliente</h2>
+<div class="tabla"><table><thead><tr><th>Botón</th><th>Para qué</th></tr></thead><tbody><tr><td><strong>Introducir código</strong></td><td>Vincularse a una mesa</td></tr><tr><td><strong>Avisar camarero</strong></td><td>Llamar al camarero a su mesa</td></tr><tr><td><strong>Solicitar cuenta</strong></td><td>Pedir la cuenta</td></tr><tr><td><strong>Ver la carta</strong></td><td>Abrir la carta</td></tr><tr><td><strong>Descargar recibo</strong></td><td>Recuperar un recibo con su código</td></tr></tbody></table></div>
+<p>Avisar al camarero y solicitar la cuenta se activan <strong>cuando está vinculado a una mesa</strong>.</p>
+<h2 id="cap-29-consejos">Consejos</h2>
+<ul><li>Si el QR no abre, escriba el código que le dé el camarero.</li><li>Puede <strong>cerrar sesión</strong> con el icono rojo de arriba a la derecha.</li></ul>
+<h2 id="cap-29-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>«Código incorrecto»</td><td>Revise los dígitos; el código de mesa puede haber caducado: pida uno nuevo</td></tr><tr><td>No veo mi mesa</td><td>Aún no está abierta: pida al camarero que la abra</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-30">
+<h1 id="cap-30">Capítulo 30 · Ver la carta</h1>
+<h2 id="cap-30-para-qué-sirve">Para qué sirve</h2>
+<p>Consultar lo que ofrece el local, con <strong>fotos, precios y alérgenos</strong>, en su idioma.</p>
+<h2 id="cap-30-la-carta">La carta</h2>
+<p>Pulse <strong>Carta</strong> (abajo) o <strong>Ver la carta</strong> en el inicio. Los productos se agrupan por categorías (Entrantes, Ensaladas, Principales, Postres…):</p>
+<figure><img src="30_Ver_la_carta/imagenes/01-carta.png" alt="Carta del cliente"><figcaption>Carta del cliente</figcaption></figure>
+<p>Cada tarjeta muestra:</p>
+<ul><li>La <strong>foto</strong> y el <strong>nombre</strong> del plato.</li><li>Los <strong>alérgenos</strong> que contiene (gluten, lácteos, huevos, crustáceos…).</li><li>El <strong>precio</strong>.</li><li>Un <strong>número amarillo</strong>, el nivel de consumo: cuánto se pide ese plato.</li></ul>
+<p>Toque una categoría para <strong>plegarla o desplegarla</strong>.</p>
+<h2 id="cap-30-alérgenos">Alérgenos</h2>
+<p>Si tiene alguna alergia, fíjese en las etiquetas de cada plato. Si es cliente registrado, puede indicar sus <strong>alérgenos y preferencias</strong> en el perfil (Capítulo <a href="#cap-35">35</a>).</p>
+<h2 id="cap-30-idioma">Idioma</h2>
+<p>La carta se muestra en el <strong>idioma que haya escrito el local</strong>. La interfaz de la aplicación se cambia con <strong>ES | EN | FR | DE | IT</strong> (Capítulo <a href="#cap-36">36</a>).</p>
+<h2 id="cap-30-consejos">Consejos</h2>
+<ul><li>Pregunte al camarero ante cualquier duda de alérgenos.</li><li>Si un plato está agotado no se puede pedir.</li></ul>
+<h2 id="cap-30-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>La carta está vacía</td><td>El local aún no la ha preparado</td></tr><tr><td>Un plato aparece deshabilitado</td><td>Está agotado</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-31">
+<h1 id="cap-31">Capítulo 31 · Pedir desde el móvil</h1>
+<h2 id="cap-31-para-qué-sirve">Para qué sirve</h2>
+<p>Pedir sin esperar al camarero: usted elige, <strong>envía el pedido</strong> y el camarero lo <strong>confirma</strong> antes de que pase a cocina.</p>
+<h2 id="cap-31-antes-de-empezar">Antes de empezar</h2>
+<p>Debe estar <strong>vinculado a una mesa abierta</strong> (Capítulo <a href="#cap-29">29</a>).</p>
+<h2 id="cap-31-paso-a-paso">Paso a paso</h2>
+<ol><li>En la <strong>Carta</strong>, <strong>toque un producto</strong> para añadirlo. Verá un aviso verde («Croquetas de jamón ×1»).</li><li>Si el producto tiene opciones (punto de la carne…), elíjalas en la ventana que se abre.</li><li>Aparece un botón azul redondo con el <strong>número de productos</strong> en la esquina. Púlselo para ver <strong>Tu pedido</strong>.</li></ol>
+<figure><img src="31_Pedir_desde_el_movil/imagenes/01-anadir.png" alt="Añadir un producto"><figcaption>Añadir un producto</figcaption></figure>
+<ol><li>Revise el pedido. Con <strong>Quitar último</strong> corrige el último producto añadido.</li><li>Pulse <strong>Enviar pedido</strong>.</li></ol>
+<figure><img src="31_Pedir_desde_el_movil/imagenes/02-pedido.png" alt="Tu pedido"><figcaption>Tu pedido</figcaption></figure>
+<ol><li>Verá <strong>«Pedido enviado al camarero»</strong>. Su pedido queda como <strong>borrador</strong> con la nota <em>«Pendiente de confirmación por el camarero»</em>.</li></ol>
+<figure><img src="31_Pedir_desde_el_movil/imagenes/03-enviado.png" alt="Pedido enviado"><figcaption>Pedido enviado</figcaption></figure>
+<h2 id="cap-31-qué-pasa-después">¿Qué pasa después?</h2>
+<p>El camarero recibe un <strong>aviso</strong> en la mesa y, al <strong>confirmarlo</strong>, el pedido llega a cocina. Hasta ese momento puede seguir viéndolo como pendiente.</p>
+<h2 id="cap-31-pedir-más">Pedir más</h2>
+<p>Repita el proceso las veces que quiera. Cada envío queda como un nuevo borrador a confirmar.</p>
+<h2 id="cap-31-llamar-al-camarero-o-pedir-la-cuenta">Llamar al camarero o pedir la cuenta</h2>
+<p>Desde el inicio:</p>
+<ul><li><strong>Avisar camarero</strong> envía un aviso a la sala.</li><li><strong>Solicitar cuenta</strong> avisa de que quiere pagar. En el panel del pedido también hay un botón <strong>Cuenta</strong> para verla (Capítulo <a href="#cap-32">32</a>).</li></ul>
+<h2 id="cap-31-consejos">Consejos</h2>
+<ul><li>Si cambia de idea antes de enviar, use <strong>Quitar último</strong>.</li><li>¿Pidió algo y no llega? Es posible que el camarero <strong>aún no lo haya confirmado</strong>: llámele con <strong>Avisar camarero</strong>.</li></ul>
+<h2 id="cap-31-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No puedo añadir productos</td><td>No está vinculado a una mesa</td></tr><tr><td>El producto no se deja pedir</td><td>Está agotado</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-32">
+<h1 id="cap-32">Capítulo 32 · Pedir la cuenta y pagar</h1>
+<h2 id="cap-32-para-qué-sirve">Para qué sirve</h2>
+<p>Consultar <strong>en tiempo real</strong> lo que lleva consumido y avisar al camarero cuando quiere pagar.</p>
+<h2 id="cap-32-ver-su-cuenta">Ver su cuenta</h2>
+<p>En el panel <strong>Tu pedido</strong> pulse <strong>Cuenta</strong>. Verá el <strong>Resumen de cuenta</strong>: lo consumido, el IVA y el total. La consulta es <strong>solo de lectura</strong>.</p>
+<h2 id="cap-32-pedir-la-cuenta">Pedir la cuenta</h2>
+<ol><li>En el inicio pulse <strong>Solicitar cuenta</strong>.</li><li>El camarero recibe el aviso <strong>«Pide la cuenta»</strong> y acude a su mesa.</li></ol>
+<h2 id="cap-32-pagar">Pagar</h2>
+<p>El pago <strong>lo cobra el camarero en la mesa</strong>: la aplicación le indica <em>«Te cobra el camarero en la mesa»</em>. Puede pagar en <strong>efectivo o con tarjeta</strong>, añadir propina y <strong>dividir la cuenta</strong> entre los comensales (Capítulo <a href="#cap-21">21</a>).</p>
+<h2 id="cap-32-mientras-espera">Mientras espera</h2>
+<p>Si el local tiene <strong>pantalla de cliente</strong>, puede ver su cuenta en ella a medida que el camarero la abre (Capítulo <a href="#cap-25">25</a>).</p>
+<h2 id="cap-32-consejos">Consejos</h2>
+<ul><li>Revise la cuenta en su móvil <strong>antes</strong> de pedirla: así se ahorra sorpresas.</li><li>Diga al camarero si quiere <strong>dividirla</strong>.</li></ul>
+<h2 id="cap-32-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>Falta un producto en la cuenta</td><td>Aún estaba pendiente de confirmar: dígaselo al camarero</td></tr><tr><td>No puedo pagar desde el móvil</td><td>El pago lo registra el personal</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-33">
+<h1 id="cap-33">Capítulo 33 · Descargar el recibo</h1>
+<h2 id="cap-33-para-qué-sirve">Para qué sirve</h2>
+<p>Conservar su <strong>recibo digital</strong> del consumo, sin papel.</p>
+<h2 id="cap-33-tres-formas">Tres formas</h2>
+<h3 id="cap-33-1-escanear-el-qr-de-la-pantalla">1 · Escanear el QR de la pantalla</h3>
+<p>Si el local tiene <strong>pantalla de cliente</strong>, al pagar aparece un <strong>QR grande</strong>: <em>«Descargue su recibo»</em>. Escanéelo con la cámara de su móvil y se abre su recibo.</p>
+<h3 id="cap-33-2-con-el-código-de-6-dígitos">2 · Con el código de 6 dígitos</h3>
+<p>El camarero puede darle el <strong>código del recibo</strong> al cobrar.</p>
+<ol><li>En Tapapps Connect pulse <strong>Descargar recibo</strong> (en el inicio).</li><li>Escriba los <strong>6 dígitos</strong> y pulse <strong>Buscar recibo</strong>.</li></ol>
+<h3 id="cap-33-3-con-el-enlace">3 · Con el enlace</h3>
+<p>Si el local le envía el <strong>enlace</strong> del recibo, ábralo.</p>
+<h2 id="cap-33-qué-verá">Qué verá</h2>
+<p>El recibo con el nombre del local, la fecha, la mesa, los <strong>artículos</strong>, el IVA, la propina y el total. Con <strong>Compartir recibo</strong> puede enviarlo.</p>
+<h2 id="cap-33-cuánto-dura">Cuánto dura</h2>
+<p>El recibo <strong>caduca</strong> pasado un tiempo. Si ve <em>«Este recibo ha expirado»</em>, pida una copia al local.</p>
+<h2 id="cap-33-consejos">Consejos</h2>
+<ul><li><strong>Descárguelo antes de irse</strong>: el QR de la pantalla solo se muestra un rato.</li><li>Guárdelo si lo necesita para justificar un gasto.</li></ul>
+<h2 id="cap-33-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>«Recibo no encontrado»</td><td>Compruebe los 6 dígitos</td></tr><tr><td>El QR no se enfoca</td><td>Acérquese o pida el código al camarero</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-34">
+<h1 id="cap-34">Capítulo 34 · App móvil Tapapps Connect</h1>
+<h2 id="cap-34-para-qué-sirve">Para qué sirve</h2>
+<p>Además de la versión web, Tapapps Connect tendrá una <strong>aplicación nativa</strong> para el móvil del cliente.</p>
+<blockquote><strong>Estado:</strong> en desarrollo. Mientras no esté publicada, los clientes pueden usar la <strong>versión web de Connect</strong> con el mismo QR del local, también desde iPhone.</blockquote>
+<h2 id="cap-34-qué-incluirá">Qué incluirá</h2>
+<ul><li>Entrar como <strong>invitado</strong> o con cuenta.</li><li><strong>Vincularse a la mesa</strong> escaneando el QR o con el código.</li><li>Ver la <strong>carta</strong>, en el idioma del cliente.</li><li>(Más funciones en el plan de la aplicación.)</li></ul>
+<h2 id="cap-34-plataformas">Plataformas</h2>
+<ul><li><strong>Android</strong>, en primer lugar.</li><li><strong>iOS</strong> (iPhone), en paralelo.</li></ul>
+<h2 id="cap-34-idiomas">Idiomas</h2>
+<p>Español, inglés, francés, alemán e italiano, igual que la versión web.</p>
+<h2 id="cap-34-qué-hacer-mientras-tanto">Qué hacer mientras tanto</h2>
+<p>Siga usando Tapapps Connect desde el navegador (Capítulos <a href="#cap-29">29</a> a <a href="#cap-33">33</a>). Este capítulo se ampliará cuando la aplicación esté disponible.</p>
+</section>
+<section class="capitulo" id="cap-35">
+<h1 id="cap-35">Capítulo 35 · Tu perfil y tus preferencias</h1>
+<h2 id="cap-35-para-qué-sirve">Para qué sirve</h2>
+<p>Personalizar Tapapps a su gusto: sus datos, idioma, accesibilidad y la forma de trabajar.</p>
+<h2 id="cap-35-dónde-está">Dónde está</h2>
+<p>Menú de usuario → <strong>Perfil</strong> (pestaña <strong>Perfil</strong> de Cuenta).</p>
+<figure><img src="35_Tu_perfil_y_tus_preferencias/imagenes/01-perfil.png" alt="Perfil"><figcaption>Perfil</figcaption></figure>
+<h2 id="cap-35-qué-puede-cambiar">Qué puede cambiar</h2>
+<div class="tabla"><table><thead><tr><th>Bloque</th><th>Qué es</th></tr></thead><tbody><tr><td><strong>Perfil</strong></td><td>Su correo (no se cambia aquí), <strong>nombre completo</strong> y <strong>teléfono</strong></td></tr><tr><td><strong>Idioma</strong></td><td>Español, English, Français, Deutsch, Italiano. Se aplica al reiniciar la sesión</td></tr><tr><td><strong>Alérgenos</strong></td><td>Sus intolerancias o alergias alimentarias (los 14 alérgenos de la UE)</td></tr><tr><td><strong>Preferencias dietéticas</strong></td><td>Vegetariano, vegano, sin gluten, sin lactosa, halal, kosher</td></tr><tr><td><strong>Mano dominante</strong></td><td><em>Diestro</em> o <em>Zurdo</em>: coloca los botones de acción rápida donde le resulten cómodos</td></tr><tr><td><strong>Tamaño del texto</strong></td><td>Para mejorar la legibilidad; se guarda en este dispositivo</td></tr><tr><td><strong>Modo de alta de productos</strong></td><td><em>Directo</em>: los productos que añade van directos a la comanda. <em>Confirmación</em>: quedan como borrador pendiente</td></tr><tr><td><strong>Apariencia</strong></td><td>Modo claro u oscuro</td></tr><tr><td><strong>Política de uso</strong></td><td>La versión que aceptó y su fecha; <strong>Ver política actual</strong></td></tr></tbody></table></div>
+<p>Pulse <strong>Guardar</strong> para aplicar los cambios.</p>
+<h2 id="cap-35-si-tiene-cambios-sin-guardar">Si tiene cambios sin guardar</h2>
+<p>Si sale de la pantalla con cambios pendientes, Tapapps le pregunta si quiere <strong>guardarlos o descartarlos</strong>.</p>
+<h2 id="cap-35-consejos">Consejos</h2>
+<ul><li>Si es <strong>cliente</strong>, rellene alérgenos y preferencias: se tienen en cuenta al ver la carta.</li><li>Si es <strong>camarero</strong>, elija <strong>mano dominante</strong> para no estirarse en la tableta.</li></ul>
+<h2 id="cap-35-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>El idioma no cambia</td><td>Cierre sesión y vuelva a entrar</td></tr><tr><td>No veo «Modo de alta de productos»</td><td>Solo aparece al personal</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-36">
+<h1 id="cap-36">Capítulo 36 · Idiomas</h1>
+<h2 id="cap-36-para-qué-sirve">Para qué sirve</h2>
+<p>Tapapps se puede usar en <strong>cinco idiomas</strong>.</p>
+<div class="tabla"><table><thead><tr><th>Idioma</th><th>Código</th></tr></thead><tbody><tr><td>Español</td><td>ES</td></tr><tr><td>English</td><td>EN</td></tr><tr><td>Français</td><td>FR</td></tr><tr><td>Deutsch</td><td>DE</td></tr><tr><td>Italiano</td><td>IT</td></tr></tbody></table></div>
+<h2 id="cap-36-cambiar-el-idioma">Cambiar el idioma</h2>
+<ul><li><strong>Antes de entrar:</strong> en las pantallas de acceso, arriba a la derecha, pulse el código del idioma.</li><li><strong>Ya dentro:</strong> menú de usuario → <strong>Idioma</strong>, y pulse el que quiera.</li></ul>
+<figure><img src="36_Idiomas/imagenes/01-idioma-en-el-menu.png" alt="Idioma en el menú"><figcaption>Idioma en el menú</figcaption></figure>
+<ul><li><strong>Para guardarlo en su perfil:</strong> <strong>Perfil → Idioma</strong> (Capítulo <a href="#cap-35">35</a>).</li></ul>
+<p>El cambio es inmediato y se recuerda en ese dispositivo.</p>
+<h2 id="cap-36-qué-se-traduce-y-qué-no">Qué se traduce y qué no</h2>
+<div class="tabla"><table><thead><tr><th>Se traduce</th><th>No se traduce</th></tr></thead><tbody><tr><td>Toda la aplicación: menús, botones, mensajes y avisos</td><td><strong>La carta</strong> de cada establecimiento: la escribe el propietario en los idiomas que elija (uno principal y hasta dos más)</td></tr><tr><td>La pantalla de cliente y el recibo</td><td><strong>El mensaje de bienvenida</strong> de cada local</td></tr><tr><td>Los textos legales de la web</td><td><strong>El texto legal que sirve el servidor</strong> (política de uso al registrarse), que está en español</td></tr></tbody></table></div>
+<blockquote>Los textos legales traducidos de la web conviene que los revise un jurista en cada país.</blockquote>
+<h2 id="cap-36-tratamiento">Tratamiento</h2>
+<p>En francés se usa el <strong>«vous»</strong>, en alemán el <strong>«Sie»</strong> y en italiano el <strong>«Lei»</strong>, por respeto a los profesionales de hostelería.</p>
+<h2 id="cap-36-consejos">Consejos</h2>
+<ul><li>Si atiende a turistas, ofrezca su carta <strong>también en inglés</strong> (segundo idioma de la carta).</li><li>Los clientes ven la carta en el idioma del local, aunque usen la aplicación en otro.</li></ul>
+<h2 id="cap-36-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>Parte del texto sigue en otro idioma</td><td>Es contenido del local (carta, mensajes): lo escribió el propietario</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-37">
+<h1 id="cap-37">Capítulo 37 · Privacidad, condiciones y uso aceptable</h1>
+<h2 id="cap-37-para-qué-sirve">Para qué sirve</h2>
+<p>Saber qué acepta al usar Tapapps y cómo se tratan sus datos.</p>
+<h2 id="cap-37-la-política-de-uso-y-privacidad">La política de uso y privacidad</h2>
+<p>Al crear una cuenta debe marcar <em>«He leído y acepto la Política de uso y privacidad de datos»</em>. Puede leerla antes de aceptar pulsando el enlace.</p>
+<p>Más tarde la encuentra en <strong>Perfil → Política de uso</strong>, con la <strong>versión aceptada</strong>, la <strong>fecha</strong> y la opción <strong>Ver política actual</strong>.</p>
+<h2 id="cap-37-si-la-política-cambia">Si la política cambia</h2>
+<p>Si se publica una nueva versión, Tapapps se lo indica: <em>«La política de uso ha sido actualizada. La nueva versión estará disponible para su aceptación la próxima vez que inicie sesión.»</em></p>
+<h2 id="cap-37-páginas-legales">Páginas legales</h2>
+<p>En el pie de la página de bienvenida hay accesos a <strong>Privacidad</strong> y <strong>Condiciones</strong>. Están traducidas a los cinco idiomas, aunque el texto legal que se acepta al registrarse figura en español.</p>
+<h2 id="cap-37-sus-datos">Sus datos</h2>
+<ul><li>Tapapps <strong>no guarda los datos de su tarjeta</strong>: los pagos con tarjeta de la suscripción los gestiona una pasarela de pago segura.</li><li>Cada establecimiento <strong>solo ve sus propios datos</strong>.</li><li>El propietario puede <strong>descargar los datos mensuales</strong> de su local (Capítulo <a href="#cap-27">27</a>).</li></ul>
+<h2 id="cap-37-consejos">Consejos</h2>
+<ul><li>Lea la política antes de aceptarla.</li><li>Cierre sesión en dispositivos que no sean suyos.</li></ul>
+<h2 id="cap-37-problemas-habituales">Problemas habituales</h2>
+<div class="tabla"><table><thead><tr><th>Problema</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No puedo registrarme</td><td>Marque la casilla de aceptación</td></tr><tr><td>Quiero saber qué versión acepté</td><td>Perfil → Política de uso</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-38">
+<h1 id="cap-38">Capítulo 38 · Solución de problemas</h1>
+<h2 id="cap-38-lo-primero-que-debe-probar">Lo primero que debe probar</h2>
+<ol><li><strong>Recargue</strong> la página.</li><li>Abra <strong>Cuenta → Mis Establecimientos</strong> y pulse <strong>Borrar caché y reiniciar</strong> (al pie, junto a la versión).</li><li>Compruebe su <strong>conexión a internet</strong>.</li></ol>
+<h2 id="cap-38-tabla-de-problemas">Tabla de problemas</h2>
+<div class="tabla"><table><thead><tr><th>Síntoma</th><th>Posible causa</th><th>Qué hacer</th></tr></thead><tbody><tr><td>No puedo iniciar sesión</td><td>Datos incorrectos</td><td>Revise el correo y la contraseña o recupérela (Capítulo 2)</td></tr><tr><td>No me llega el correo de verificación</td><td>Está en spam o la dirección es incorrecta</td><td>Mire en spam; si no, vuelva a registrarse</td></tr><tr><td>Solo puedo entrar en <strong>Cuenta</strong></td><td>Suscripción caducada o pago pendiente</td><td>Pague desde <strong>Suscripción</strong> (Capítulo <a href="#cap-11">11</a>)</td></tr><tr><td>Las mesas, la carta o la cocina no responden</td><td>Suscripción no activa</td><td>Igual que arriba</td></tr><tr><td>No veo «Activar edición»</td><td>No es propietario, o no está en Mesas o Carta</td><td>Pídaselo al propietario</td></tr><tr><td>El cliente no puede unirse a la mesa</td><td>Código caducado o mesa cerrada</td><td>Genere un código nuevo (Capítulo <a href="#cap-13">13</a>)</td></tr><tr><td>Un pedido del cliente no llega a cocina</td><td>Está como borrador</td><td>Confírmelo (Capítulo <a href="#cap-15">15</a>)</td></tr><tr><td>La pantalla de cliente no muestra nada</td><td>Otro navegador o sin ofertas activas</td><td>Revise el Capítulo <a href="#cap-25">25</a></td></tr><tr><td>La oferta no se muestra</td><td>Desactivada o producto agotado</td><td>Capítulo <a href="#cap-24">24</a></td></tr><tr><td>El ticket sale sin datos del local</td><td>Cabecera sin rellenar</td><td>Capítulo <a href="#cap-10">10</a></td></tr><tr><td>Los datos no se actualizan</td><td>Caché del navegador</td><td><strong>Borrar caché y reiniciar</strong></td></tr></tbody></table></div>
+<h2 id="cap-38-si-nada-funciona">Si nada funciona</h2>
+<p>Anote <strong>qué estaba haciendo</strong>, <strong>a qué hora</strong> y <strong>qué mensaje</strong> vio, y contacte con el soporte de Tapapps indicando el <strong>nombre de su establecimiento</strong> y la <strong>versión</strong> que figura al pie de <strong>Cuenta</strong>.</p>
+</section>
+<section class="capitulo" id="cap-A">
+<h1 id="cap-A">Anexo A · Glosario</h1>
+<div class="tabla"><table><thead><tr><th>Término</th><th>Significado</th></tr></thead><tbody><tr><td><strong>Establecimiento</strong></td><td>Su bar o restaurante dentro de Tapapps. Un propietario puede tener varios</td></tr><tr><td><strong>Propietario / Encargado / Camarero / Cocina / Cliente</strong></td><td>Los perfiles de usuario (Capítulos 1 y 9)</td></tr><tr><td><strong>Sesión (de mesa)</strong></td><td>El periodo en que una mesa está abierta, desde que se abre hasta que se cierra</td></tr><tr><td><strong>Código de mesa</strong></td><td>Los 4 dígitos que el cliente introduce para unirse a su mesa</td></tr><tr><td><strong>Código de acceso al establecimiento</strong></td><td>5 dígitos que dan acceso a la carta del local</td></tr><tr><td><strong>Comanda</strong></td><td>El pedido de una mesa: sus productos y su total. Hasta 5 por mesa</td></tr><tr><td><strong>Línea</strong></td><td>Cada producto, con su cantidad, dentro de una comanda</td></tr><tr><td><strong>Línea libre</strong></td><td>Línea que no está en la carta (por ejemplo, un descuento), con descripción y precio</td></tr><tr><td><strong>Borrador</strong></td><td>Producto añadido pero aún no confirmado: no ha llegado a cocina</td></tr><tr><td><strong>Confirmar</strong></td><td>Enviar los borradores a cocina</td></tr><tr><td><strong>Invitar</strong></td><td>Marcar un producto como regalo (a 0 €)</td></tr><tr><td><strong>Modificador</strong></td><td>Opción que personaliza un producto (punto de la carne, extras)</td></tr><tr><td><strong>Oferta</strong></td><td>Producto o combinación de productos con un precio propio, que se muestra en la pantalla de cliente</td></tr><tr><td><strong>KDS</strong></td><td><em>Kitchen Display System</em>: la pantalla de cocina</td></tr><tr><td><strong>Sección de preparación</strong></td><td>Puesto que prepara un producto: Cocina, Barra 1, 2, 3, Otros</td></tr><tr><td><strong>Alérgenos</strong></td><td>Los 14 alérgenos de declaración obligatoria en la UE</td></tr><tr><td><strong>Aviso de sala</strong></td><td>Notificación de que un cliente llama, pide la cuenta o ha pedido algo</td></tr><tr><td><strong>Caja</strong></td><td>Registro del efectivo de un turno: fondo, entradas, salidas y cierre</td></tr><tr><td><strong>Efectivo teórico</strong></td><td>Lo que debería haber en el cajón según las ventas y movimientos</td></tr><tr><td><strong>Recibo digital</strong></td><td>Comprobante descargable del consumo, con código de 6 dígitos</td></tr><tr><td><strong>Pantalla de cliente</strong></td><td>Ventana para un segundo monitor: ofertas, cuenta y QR del recibo</td></tr><tr><td><strong>PIN</strong></td><td>Código personal de 4 dígitos para identificarse en un dispositivo compartido</td></tr><tr><td><strong>Waiter / Connect</strong></td><td>Las dos «marcas» de Tapapps: personal (verde) y clientes (azul)</td></tr><tr><td><strong>Plan / Suscripción</strong></td><td>El abono mensual de cada establecimiento</td></tr></tbody></table></div>
+</section>
+<section class="capitulo" id="cap-B">
+<h1 id="cap-B">Anexo B · Roles y permisos de un vistazo</h1>
+<p>✔ puede · — no puede. Esta tabla refleja los permisos que aplica Tapapps al usar la aplicación.</p>
+<h2 id="cap-B-sala-y-servicio">Sala y servicio</h2>
+<div class="tabla"><table><thead><tr><th>Acción</th><th class="center">Propietario</th><th class="center">Encargado</th><th class="center">Camarero</th><th class="center">Cocina</th><th class="center">Cliente</th></tr></thead><tbody><tr><td>Ver mesas y plano</td><td class="center">✔</td><td class="center">✔</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td></tr><tr><td>Abrir y cerrar mesas</td><td class="center">✔</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Unir y separar mesas, nuevo código de mesa</td><td class="center">✔</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Crear, editar, mover y eliminar mesas</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Tomar comandas, confirmar borradores, trasladar</td><td class="center">✔</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Pedir desde su mesa (borrador)</td><td class="center">—</td><td class="center">—</td><td class="center">—</td><td class="center">—</td><td class="center">✔</td></tr><tr><td>Ver la cuenta</td><td class="center">✔</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">✔ (la suya)</td></tr><tr><td>Pedir la cuenta / avisar al camarero</td><td class="center">—</td><td class="center">—</td><td class="center">—</td><td class="center">—</td><td class="center">✔</td></tr><tr><td>Cobrar</td><td class="center">✔</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Atender avisos de sala</td><td class="center">✔</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Ver y avanzar pedidos en cocina</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">✔</td><td class="center">—</td></tr><tr><td>Marcar un producto como agotado</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">✔</td><td class="center">—</td></tr></tbody></table></div>
+<h2 id="cap-B-carta-y-ofertas">Carta y ofertas</h2>
+<div class="tabla"><table><thead><tr><th>Acción</th><th class="center">Propietario</th><th class="center">Encargado</th><th class="center">Camarero</th><th class="center">Cocina</th><th class="center">Cliente</th></tr></thead><tbody><tr><td>Ver la carta</td><td class="center">✔</td><td class="center">✔</td><td class="center">✔</td><td class="center">✔</td><td class="center">✔</td></tr><tr><td>Crear y editar categorías, productos y modificadores</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Crear y gestionar ofertas</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Ver ventas por producto</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td><td class="center">—</td></tr></tbody></table></div>
+<h2 id="cap-B-equipo-y-establecimiento">Equipo y establecimiento</h2>
+<div class="tabla"><table><thead><tr><th>Acción</th><th class="center">Propietario</th><th class="center">Encargado</th><th class="center">Camarero</th><th class="center">Cocina</th><th class="center">Cliente</th></tr></thead><tbody><tr><td>Crear un establecimiento</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Editar los datos del establecimiento</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Generar invitaciones QR</td><td class="center">✔</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Eliminar invitaciones y quitar trabajadores</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Cambiar el rol de un trabajador</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Ver el equipo</td><td class="center">✔</td><td class="center">✔</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td></tr><tr><td>Eliminar un establecimiento</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td><td class="center">—</td><td class="center">—</td></tr></tbody></table></div>
+<h2 id="cap-B-dinero-y-datos">Dinero y datos</h2>
+<div class="tabla"><table><thead><tr><th>Acción</th><th class="center">Propietario</th><th class="center">Encargado</th><th class="center">Camarero</th><th class="center">Cocina</th><th class="center">Cliente</th></tr></thead><tbody><tr><td>Abrir caja y registrar movimientos</td><td class="center">✔</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Cerrar caja y exportar</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Ver y gestionar la suscripción</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Descargas mensuales de datos</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td><td class="center">—</td></tr><tr><td>Estadísticas de negocio</td><td class="center">✔</td><td class="center">✔</td><td class="center">—</td><td class="center">—</td><td class="center">—</td></tr></tbody></table></div>
+<blockquote>Cada establecimiento vuelve a comprobar el rol que tiene la persona <strong>en ese local</strong>: ser encargado de un bar no da permisos en otro.</blockquote>
+</section>
+<section class="capitulo" id="cap-C">
+<h1 id="cap-C">Anexo C · Preguntas frecuentes</h1>
+<h2 id="cap-C-general">General</h2>
+<p><strong>¿Necesito instalar algo?</strong> No. Tapapps funciona en el navegador, en móvil, tableta u ordenador.</p>
+<p><strong>¿Cuánto cuesta?</strong> La suscripción es de 39 € al mes por establecimiento, con 30 días de prueba gratuita y sin tarjeta (Capítulo <a href="#cap-11">11</a>).</p>
+<p><strong>¿Puedo probarlo sin comprometerme?</strong> Sí: la demostración (Capítulo 4).</p>
+<h2 id="cap-C-equipo">Equipo</h2>
+<p><strong>¿Cómo doy acceso a un camarero?</strong> Con un QR de invitación (Capítulo 9).</p>
+<p><strong>Varios camareros comparten una tableta, ¿cómo sé quién hace qué?</strong> Cada uno se identifica con su <strong>PIN</strong> (Capítulo 9).</p>
+<h2 id="cap-C-sala">Sala</h2>
+<p><strong>Un cliente pidió desde el móvil pero no llega a cocina.</strong> Falta que lo <strong>confirme</strong> un camarero (Capítulo <a href="#cap-15">15</a>).</p>
+<p><strong>Se cambiaron de mesa.</strong> Use <strong>Mover a otra mesa</strong> (Capítulo <a href="#cap-16">16</a>).</p>
+<p><strong>Quiero dividir la cuenta.</strong> Pulse <strong>Dividir</strong> en la cuenta (Capítulo <a href="#cap-21">21</a>).</p>
+<h2 id="cap-C-pantalla-de-cliente">Pantalla de cliente</h2>
+<p><strong>¿Necesito un segundo ordenador?</strong> No: es una ventana de la misma aplicación, que se lleva a un segundo monitor conectado al mismo equipo (Capítulo <a href="#cap-25">25</a>).</p>
+<p><strong>No aparece la cuenta en la pantalla.</strong> Compruebe que la pantalla se abrió en el <strong>mismo navegador</strong> que usa para trabajar.</p>
+<p><strong>¿Cuánto tiempo se queda el QR del recibo?</strong> Un minuto; después vuelven las ofertas.</p>
+<h2 id="cap-C-datos">Datos</h2>
+<p><strong>¿Puedo llevarme mis datos?</strong> Sí: descargas mensuales, exportaciones de caja y de estadísticas (Capítulos <a href="#cap-23">23</a>, <a href="#cap-26">26</a> y <a href="#cap-27">27</a>).</p>
+<p><strong>¿Se guarda mi tarjeta?</strong> No: los pagos los gestiona una pasarela segura.</p>
+</section>
+</main>
+</div>
+<button class="boton-menu" type="button">Índice</button>
+<script>
+const toc=document.querySelector('nav.toc'),btn=document.querySelector('.boton-menu');
+btn.addEventListener('click',()=>toc.classList.toggle('abierto'));
+toc.addEventListener('click',e=>{if(e.target.closest('a'))toc.classList.remove('abierto')});
+const enlaces=[...toc.querySelectorAll('a[href^="#cap-"]')];
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){enlaces.forEach(a=>a.classList.toggle('activo',a.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:'-10% 0px -80% 0px'});
+document.querySelectorAll('section.capitulo').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>
